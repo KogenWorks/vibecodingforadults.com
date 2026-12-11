@@ -18,12 +18,16 @@
     });
   });
   if (location.hostname !== 'vibecodingforadults.com' || location.pathname !== '/') return;
-  const values = new URLSearchParams(location.search).getAll('twclid');
-  if (values.length !== 1 || !/^[A-Za-z0-9_-]{1,256}$/.test(values[0])) return;
-  const [clickId] = values;
+  const params = new URLSearchParams(location.search);
+  const values = params.getAll('twclid');
+  const clickId = values.length === 1 && /^[A-Za-z0-9_-]{1,256}$/.test(values[0]) ? values[0] : undefined;
+  const taggedXAd = params.getAll('utm_source').length === 1 && params.get('utm_source') === 'x' &&
+    params.getAll('utm_medium').length === 1 && params.get('utm_medium') === 'paid_social';
+  const visit = clickId ?? (values.length === 0 && taggedXAd ? 'paid.x' : undefined);
+  if (!visit) return;
   function allowed() {
     const active = document.cookie.split('; ');
-    return cookies.every(cookie => (cookie === 'vibe_x_buy' && !buyEvent) || active.includes(`${cookie}=${clickId}`));
+    return cookies.every(cookie => (cookie === 'vibe_x_buy' && !buyEvent) || active.includes(`${cookie}=${visit}`));
   }
   function startMeasurement() {
     const twq = (...args) => { if (twq.exe) twq.exe(...args); else twq.queue.push(args); };
@@ -35,7 +39,7 @@
     if (buyEvent) {
       document.addEventListener('submit', (event) => {
         if (!event.target.matches('[data-course-access]')) return;
-        if (allowed()) twq('event', buyEvent, { twclid: clickId });
+        if (allowed()) twq('event', buyEvent, clickId ? { twclid: clickId } : {});
       });
     }
 
@@ -57,7 +61,7 @@
   const actions = buyEvent ? 'this visit, Buy clicks, checkout starts and purchases' : 'this visit, checkout starts and purchases';
   notice.innerHTML = `<p>Can I share ${actions} with X to see how my ads are doing? <a href="/privacy/">Privacy choices</a></p><div><button type="button" class="button button-secondary" data-yes>Allow</button><button type="button" class="button button-secondary" data-no>Not now</button></div>`;
   notice.querySelector('[data-yes]').addEventListener('click', () => {
-    saveChoice(clickId, 604800);
+    saveChoice(visit, 604800);
     notice.remove();
     startMeasurement();
   }, { once: true });

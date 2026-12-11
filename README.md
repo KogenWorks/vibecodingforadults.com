@@ -41,7 +41,7 @@ must not send analytics. The canonical production hostname is the apex;
 `www.vibecodingforadults.com` permanently redirects to it while preserving the
 path and query string.
 
-Optional X ad measurement is off by default. `PUBLIC_X_AD_MEASUREMENT=true` at build time enables a consent prompt for X click IDs and withdrawal on the privacy page; the paired course platform feature must also be configured. Review the consent and actual pixel requests in isolation before activation. No purchase depends on consent.
+Optional X ad measurement is off by default. `PUBLIC_X_AD_MEASUREMENT=true` at build time enables the consent prompt for visits with an X click ID or the X paid campaign tags. Events omit the click ID when X supplies none. The paired course platform feature and privacy-page withdrawal use the same browser choice. No purchase depends on consent.
 
 Set `PUBLIC_X_BUY_EVENT_ID` to the custom Buy Clicked event from Events Manager on pixel `rjojn` to count consented Buy submissions separately from Checkout Started. The Buy event stays off until a matching event ID is configured.
 

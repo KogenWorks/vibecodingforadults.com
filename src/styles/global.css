@@ -63,7 +63,7 @@ button.button { cursor: pointer; }
 .lesson-sample .small-label { font-size: 15px; font-weight: 600; letter-spacing: 0; color: #ff9448; }
 .lesson-sample p { margin: 18px 0 0; font-size: 17px; }
 .lesson-sample blockquote { margin: 22px 0; padding-left: 17px; border-left: 3px solid var(--orange); font-size: clamp(21px, 2.2vw, 28px); line-height: 1.32; }
-.measurement-notice { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin: 0 0 24px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-size: 15px; }
+.measurement-notice { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0 0; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-size: 15px; }
 .measurement-notice p { margin: 0; max-width: 62ch; }
 .measurement-notice > div { display: flex; flex-wrap: wrap; gap: 8px; }
 

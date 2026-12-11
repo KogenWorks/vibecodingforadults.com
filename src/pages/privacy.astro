@@ -10,7 +10,7 @@ const tracksBuyClicks = /^tw-rjojn-[a-z0-9]+$/.test(import.meta.env.PUBLIC_X_BUY
 {import.meta.env.PUBLIC_X_AD_MEASUREMENT === 'true' && <>
   <h2>X ad measurement</h2>
   <p>If you follow an X ad to this site, you can choose to share your visit, {tracksBuyClicks && 'clicks on Buy, '}checkout start and completed purchase with X. X receives information about your page, browser and connection. Purchase events include the amount, currency and a code for that purchase.</p>
-  <p>This site keeps the X ad click ID in cookies for up to seven days. Measurement works in the browser you used to follow the ad. The purchase event is sent when you return from Stripe. A separate browser record helps prevent counting the same purchase again.</p>
+  <p>This site remembers your choice and any X ad click ID in cookies for up to seven days. Measurement works in the browser you used to follow the ad. The purchase event is sent when you return from Stripe. A separate browser record helps prevent counting the same purchase again.</p>
   <p>You can turn this off at any time without affecting course access.</p>
   <div class="measurement-controls">
     <button type="button" class="button button-secondary" data-x-withdraw>Turn off X ad measurement</button>

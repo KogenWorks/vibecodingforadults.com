@@ -6,7 +6,13 @@ import Information from "../layouts/Information.astro";
 <h2>Hosting and analytics</h2>
 <p>Cloudflare Pages hosts this website. Cloudflare receives the network information needed to deliver pages and protect the site. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a> for details.</p>
 <p>The site uses Plausible for website analytics. The About, Contact and Privacy pages do not load analytics. The <a href="https://plausible.io/data-policy">Plausible data policy</a> explains how it collects and handles analytics data.</p>
-{import.meta.env.PUBLIC_X_AD_MEASUREMENT === 'true' && <><h2>Optional X ad measurement</h2><p>If you arrive from an X ad, you can choose whether to allow us to measure a completed purchase from that ad. If you agree, we store the X click identifier in a first-party cookie for up to seven days and send it to X alongside purchase value, currency and an opaque conversion identifier after a confirmed purchase. X's tag also receives normal connection and browser data. This works only in the same browser and when you return from checkout. You can withdraw your choice at any time; this does not affect access to the course.</p><button type="button" data-x-withdraw>Withdraw X ad measurement consent</button><p data-x-withdraw-status role="status"></p></>}
+{import.meta.env.PUBLIC_X_AD_MEASUREMENT === 'true' && <>
+  <h2>Optional X ad measurement</h2>
+  <p>If you arrive from an X ad, you can allow us to share your landing-page visit, checkout start and confirmed purchase with X. We store the X click identifier in first-party cookies for up to seven days to connect those actions to the ad. When we report a purchase, we also share its value, currency and an opaque conversion identifier. X’s tag receives page, connection and browser information.</p>
+  <p>Measurement works in the same browser. Purchase measurement requires returning from checkout. You can withdraw your choice at any time without affecting course access.</p>
+  <button type="button" data-x-withdraw>Withdraw X ad measurement consent</button>
+  <p data-x-withdraw-status role="status"></p>
+</>}
 <h2>Email and external links</h2>
 <p>If you email <a href="mailto:almir@optimum.ba">almir@optimum.ba</a>, your message and the contact details you provide are handled through the email service used for that conversation.</p>
 <p>External websites have their own privacy notices. For questions about privacy on this site, <a href="/contact/">contact us</a>.</p>

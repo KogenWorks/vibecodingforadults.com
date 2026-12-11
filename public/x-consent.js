@@ -1,39 +1,66 @@
 /* Optional, same-browser X ad measurement. Loaded only when the build flag is on. */
 (() => {
-  const cookies = ['vibe_x_click', 'vibe_x_funnel'];
+  const eventId = document.currentScript?.dataset.buyEvent;
+  const buyEvent = /^tw-rjojn-[a-z0-9]+$/.test(eventId || '') ? eventId : undefined;
+  const cookies = ['vibe_x_click', 'vibe_x_funnel', 'vibe_x_buy'];
   const attrs = '; Path=/; Domain=.vibecodingforadults.com; Secure; SameSite=Lax';
   function saveChoice(clickId, maxAge) {
-    for (const cookie of cookies) document.cookie = `${cookie}=${clickId}${attrs}; Max-Age=${maxAge}`;
+    for (const cookie of cookies) {
+      const value = cookie === 'vibe_x_buy' && !buyEvent ? '' : clickId;
+      document.cookie = `${cookie}=${value}${attrs}; Max-Age=${value ? maxAge : 0}`;
+    }
   }
   document.querySelectorAll('[data-x-withdraw]').forEach((button) => {
     button.addEventListener('click', () => {
       saveChoice('', 0);
       const status = document.querySelector('[data-x-withdraw-status]');
-      if (status) status.textContent = 'Your X ad measurement choice has been withdrawn.';
+      if (status) status.textContent = 'X ad measurement is off in this browser.';
     });
   });
   if (location.hostname !== 'vibecodingforadults.com' || location.pathname !== '/') return;
   const values = new URLSearchParams(location.search).getAll('twclid');
   if (values.length !== 1 || !/^[A-Za-z0-9_-]{1,256}$/.test(values[0])) return;
-  const notice = document.createElement('aside');
-  notice.setAttribute('aria-label', 'Optional ad measurement');
-  notice.style.cssText = 'position:fixed;z-index:1000;bottom:1rem;right:1rem;left:1rem;width:auto;max-width:26rem;margin-left:auto;box-sizing:border-box;padding:1rem;background:#fff9f2;color:#222;border:1px solid #222;box-shadow:0 4px 20px #0003';
-  notice.innerHTML = '<p>May we share this visit and any checkout or purchase with X to measure our ads? This is optional and does not affect access. <a href="/privacy/">Privacy and withdrawal</a></p><button type="button" data-yes>Allow</button> <button type="button" data-no>Not now</button>';
-  notice.querySelector('[data-yes]').addEventListener('click', () => {
-    saveChoice(values[0], 604800);
-    notice.remove();
+  const [clickId] = values;
+  function allowed() {
+    const active = document.cookie.split('; ');
+    return cookies.every(cookie => (cookie === 'vibe_x_buy' && !buyEvent) || active.includes(`${cookie}=${clickId}`));
+  }
+  function startMeasurement() {
     const twq = (...args) => { if (twq.exe) twq.exe(...args); else twq.queue.push(args); };
     twq.queue = [];
     twq.version = '1.1';
     window.twq = twq;
     twq('config', 'rjojn');
 
+    if (buyEvent) {
+      document.addEventListener('submit', (event) => {
+        if (!event.target.matches('[data-course-access]')) return;
+        if (allowed()) twq('event', buyEvent, { twclid: clickId });
+      });
+    }
+
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
     script.src = 'https://static.ads-twitter.com/uwt.js';
     document.head.append(script);
+  }
+  if (allowed()) {
+    startMeasurement();
+    return;
+  }
+  saveChoice('', 0);
+
+  const notice = document.createElement('aside');
+  notice.setAttribute('aria-label', 'Optional ad measurement');
+  notice.className = 'measurement-notice';
+  const actions = buyEvent ? 'this visit, Buy clicks, checkout starts and purchases' : 'this visit, checkout starts and purchases';
+  notice.innerHTML = `<p>Can I share ${actions} with X to see how my ads are doing? <a href="/privacy/">Privacy choices</a></p><div><button type="button" class="button button-secondary" data-yes>Allow</button><button type="button" class="button button-secondary" data-no>Not now</button></div>`;
+  notice.querySelector('[data-yes]').addEventListener('click', () => {
+    saveChoice(clickId, 604800);
+    notice.remove();
+    startMeasurement();
   }, { once: true });
   notice.querySelector('[data-no]').addEventListener('click', () => { saveChoice('', 0); notice.remove(); });
-  document.body.append(notice);
+  document.querySelector('[data-x-measurement-slot]').append(notice);
 })();

@@ -1,70 +1,95 @@
 ---
 import Site from '../layouts/Site.astro';
-const lessons = [
+const checkout = new URL('/buy', import.meta.env.PUBLIC_COURSE_ORIGIN || 'https://course.vibecodingforadults.com').href;
+const availableLessons = [
   ['01', 'Make your first skill reliable', 'Write a skill for a task you repeat and test it on different examples.'],
-  ['02', 'Context management for coding agents', 'Start new work with the context you know your agent will need.'],
-  ['03', 'Run tests when the agent stops', 'Have your agent run tests automatically when it finishes a change.'],
-  ['04', 'Let another agent prepare a lesson draft', 'Give another agent a tool it can use to do a specific job in your app.'],
-  ['05', 'Add a separate review pass', 'Have a second agent review the change, then fix the problems it catches.'],
-  ['06', 'Shape a feature and build it with Kogen', 'Turn a rough request into a feature brief and check that the build meets it.'],
-  ['07', 'Keep one build session running', 'Queue work for a running build session to pick up as it arrives.'],
+  ['02', 'Context management for coding agents', 'Set up a project chat once and fork it when you start a feature.'],
+  ['03', 'Run tests when the agent stops', 'Have tests run automatically when your agent finishes a change.'],
+];
+const upcomingLessons = [
+  'Let another agent prepare a lesson draft',
+  'Add a separate review pass',
+  'Shape a feature and build it with Kogen',
+  'Keep one build session running',
 ];
 ---
-<Site>
+<Site title="Vibe Coding for Adults | Build and test with coding agents" description="Almir Sarajčić shows how he builds this course platform with coding agents. Practice giving agents context, writing reusable skills, and checking their work.">
   <main id="main">
+    <script is:inline>
+      document.addEventListener('submit', (event) => {
+        if (!event.target.matches('[data-course-access]')) return;
+        window.plausible?.('Course access click');
+      });
+      document.addEventListener('formdata', (event) => {
+        if (!event.target.matches('[data-course-access]')) return;
+        const query = new URLSearchParams(location.search);
+        for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+          const values = query.getAll(key);
+          if (values.length === 1 && /^[a-z][a-z0-9_-]{0,63}$/.test(values[0])) event.formData.set(key, values[0]);
+        }
+      }, true);
+    </script>
     <section class="hero wrap" aria-labelledby="headline">
       <div class="hero-copy">
-        <h1 id="headline">Build software with coding agents.</h1>
-        <p class="intro">Already tried using an agent to build or change an app? Follow how I build this course platform, then use the same methods to build an app of your own.</p>
-        <div class="actions">
-          <a class="button plausible-event-name=Course+access+click" href="https://course.vibecodingforadults.com/">Get the course · $49 <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#course">See what you’ll learn <span aria-hidden="true">↓</span></a>
-        </div>
-        <p class="byline">With <a href="https://almirsarajcic.com">Almir Sarajčić</a></p>
+        <p class="byline">A course by <a href="https://almirsarajcic.com">Almir Sarajčić</a></p>
+        <h1 id="headline">Build and test with coding agents</h1>
+        <p class="intro">If you’ve already tried a coding agent, bring an app you want to build or change. I use this course platform to show how I give agents context, turn repeated work into skills, and check what they build.</p>
+        <form method="post" action={checkout} data-course-access><button type="submit" class="button">Buy the course for $49</button></form>
+        <p class="purchase-summary">Start with three lessons. <a href="#bundle">Year-end bundle included</a>.</p>
       </div>
-      <aside class="bundle-card" id="bundle" aria-labelledby="bundle-title">
-        <h2 id="bundle-title">Year-end bundle</h2>
-        <p>Included with the <strong>$49 course</strong> through <time datetime="2026-12-31">December 31, 2026</time>.</p>
-        <dl class="bundle-list">
-          <div><dt>The course</dt><dd>Start with the lessons that are out now. Get the rest as they’re released.</dd></div>
-          <div><dt>Companion ebook</dt><dd>Included when it comes out.</dd></div>
-          <div><dt>Kogen Studio</dt><dd>One beta workspace for the app you build alongside the course.</dd></div>
-          <div><dt>Who Does AI?</dt><dd>Practitioner access.</dd></div>
-        </dl>
-        <p class="bundle-dates">Both start in <time datetime="2026-12">December</time> and run through <time datetime="2027-02-28">February 28, 2027</time>.</p>
-        <p class="bundle-buyers"><strong>Already bought the course? You’re in.</strong></p>
+      <aside class="lesson-sample" aria-labelledby="sample-title">
+        <h2 id="sample-title" class="small-label">From Lesson 1</h2>
+        <p>Give the agent a result it can check in the browser.</p>
+        <blockquote>“When I submit this form, the new item should appear in the list and the form should clear.”</blockquote>
+        <p>Ask it to run the check and show you what happened.</p>
       </aside>
     </section>
-    <section class="examples wrap" aria-label="Lesson examples">
-      <figure>
-        <img src="/images/course-home-lesson-01-prototype.png" width="1212" height="756" alt="Early prototype showing a lesson list" />
-        <figcaption><h3>Lesson 01 · Make your first skill reliable</h3><p class="prototype">Early prototype</p><p>Agents always do more than we ask them to. I asked for one lesson page. It built a lesson list too. When I write a skill, I try to make the instructions precise enough that the agent can follow them on different tasks without guessing what I meant.</p></figcaption>
-      </figure>
-      <figure>
-        <img src="/images/course-home-lesson-02-feature-bases.png" width="644" height="720" alt="Project and feature base conversations" />
-        <figcaption><h3>Lesson 02 · Context management for coding agents</h3><p>I set up a base chat once per project. When I start a new feature, I fork it so I don’t have to explain the project or ask the agent to read the same files again.</p></figcaption>
-      </figure>
-    </section>
+    <div class="wrap" data-x-measurement-slot></div>
     <section class="course-section wrap" id="course" aria-labelledby="course-title">
-      <div class="section-heading">
-        <div><h2 id="course-title">What you’ll learn</h2></div>
-        <p>Follow how I build this course platform, then use the same methods to build an app of your own. You’ll write skills and workflows you can reuse across different apps and features.</p>
+      <div>
+        <h2 id="course-title">Lessons available now</h2>
+        <ol class="lesson-list">
+          {availableLessons.map(([number, title, description]) => <li><span class="lesson-number" aria-hidden="true">{number}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}
+        </ol>
+        <details class="upcoming">
+          <summary>Upcoming lessons</summary>
+          <ol start="4">{upcomingLessons.map(title => <li>{title}</li>)}</ol>
+          <p>The rest of the season is included as it’s released.</p>
+        </details>
       </div>
-      <ol class="lesson-list">
-        {lessons.map(([number, title, description]) => <li><span class="lesson-number">{number}</span><h3>{title}</h3><p>{description}</p></li>)}
-      </ol>
+      <aside class="lesson-format" aria-labelledby="format-title">
+        <h3 id="format-title">In each lesson</h3>
+        <ul>
+          <li>A video walkthrough and written notes</li>
+          <li>Guided practice with your own coding agent</li>
+          <li>Homework on a different problem</li>
+        </ul>
+      </aside>
     </section>
-    <section class="practice-section wrap" aria-labelledby="practice-title">
-      <div><h2 id="practice-title">What each lesson includes</h2><p>Use the coding agent you already work with.</p></div>
-      <dl class="format-list">
-        <div><dt>10–15 minutes</dt><dd>A video with a real starting state, a demonstration and evidence of the result.</dd></div>
-        <div><dt>10 minutes</dt><dd>Guided practice to try the method while the example is fresh.</dd></div>
-        <div><dt>30 minutes</dt><dd>Homework on a different problem. Create your own skill, tool or workflow and keep the evidence.</dd></div>
-      </dl>
-      <p class="format-note">These are target lengths. Agent generation and evaluation runs can take additional time.</p>
+    <section class="offer-band" id="bundle" aria-labelledby="bundle-title">
+      <div class="course-details wrap">
+        <div class="offer-checkout">
+          <h2>Season 1</h2>
+          <p id="checkout-error" class="checkout-error" role="status" hidden>Stripe Checkout didn’t open. Try again below.</p>
+          <form method="post" action={checkout} data-course-access><button type="submit" class="button">Buy the course for $49</button></form>
+          <p class="purchase-summary">One payment through Stripe. Your sign-in link goes to the email you use at checkout.</p>
+        </div>
+        <div class="bundle">
+          <h3 id="bundle-title">Year-end bundle</h3>
+          <p>Included when you buy by <time datetime="2026-12-31">December 31, 2026</time>. Already bought the course? You’re in.</p>
+          <dl class="bundle-list">
+            <div><dt>Companion ebook</dt><dd>Included when it comes out.</dd></div>
+            <div><dt>Kogen Studio</dt><dd>One beta workspace for the app you build alongside the course.</dd></div>
+            <div><dt>Who Does AI?</dt><dd>Practitioner access.</dd></div>
+          </dl>
+          <p class="bundle-dates">Studio and practitioner access run from <time datetime="2026-12">December</time> through <time datetime="2027-02-28">February 28, 2027</time>.</p>
+        </div>
+      </div>
     </section>
-    <section class="course-details wrap" aria-labelledby="details-title">
-      <div class="price-card"><h2 id="details-title" class="price">$49 · one-time payment</h2><p>Get the full course and the <a href="#bundle">year-end bundle</a> through December 31.</p><a class="button plausible-event-name=Course+access+click" href="https://course.vibecodingforadults.com/">Get the course · $49 <span aria-hidden="true">↗</span></a></div>
-    </section>
+    <script is:inline>
+      if (new URLSearchParams(location.search).get('checkout') === 'unavailable') {
+        document.getElementById('checkout-error').hidden = false;
+      }
+    </script>
   </main>
 </Site>

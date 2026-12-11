@@ -1,5 +1,6 @@
 ---
 import Information from "../layouts/Information.astro";
+const tracksBuyClicks = /^tw-rjojn-[a-z0-9]+$/.test(import.meta.env.PUBLIC_X_BUY_EVENT_ID || '');
 ---
 <Information title="Privacy" description="Hosting, analytics and email on the Vibe Coding for Adults website.">
 <p>This notice covers the public website at vibecodingforadults.com.</p>
@@ -7,13 +8,20 @@ import Information from "../layouts/Information.astro";
 <p>Cloudflare Pages hosts this website. Cloudflare receives the network information needed to deliver pages and protect the site. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a> for details.</p>
 <p>The site uses Plausible for website analytics. The About, Contact and Privacy pages do not load analytics. The <a href="https://plausible.io/data-policy">Plausible data policy</a> explains how it collects and handles analytics data.</p>
 {import.meta.env.PUBLIC_X_AD_MEASUREMENT === 'true' && <>
-  <h2>Optional X ad measurement</h2>
-  <p>If you arrive from an X ad, you can allow us to share your landing-page visit, checkout start and confirmed purchase with X. We store the X click identifier in first-party cookies for up to seven days to connect those actions to the ad. When we report a purchase, we also share its value, currency and an opaque conversion identifier. X’s tag receives page, connection and browser information.</p>
-  <p>Measurement works in the same browser. Purchase measurement requires returning from checkout. You can withdraw your choice at any time without affecting course access.</p>
-  <button type="button" data-x-withdraw>Withdraw X ad measurement consent</button>
-  <p data-x-withdraw-status role="status"></p>
+  <h2>X ad measurement</h2>
+  <p>If you follow an X ad to this site, you can choose to share your visit, {tracksBuyClicks && 'clicks on Buy, '}checkout start and completed purchase with X. X receives information about your page, browser and connection. Purchase events include the amount, currency and a code for that purchase.</p>
+  <p>This site keeps the X ad click ID in cookies for up to seven days. Measurement works in the browser you used to follow the ad. The purchase event is sent when you return from Stripe. A separate browser record helps prevent counting the same purchase again.</p>
+  <p>You can turn this off at any time without affecting course access.</p>
+  <div class="measurement-controls">
+    <button type="button" class="button button-secondary" data-x-withdraw>Turn off X ad measurement</button>
+    <p class="measurement-status" data-x-withdraw-status role="status"></p>
+  </div>
 </>}
 <h2>Email and external links</h2>
 <p>If you email <a href="mailto:almir@optimum.ba">almir@optimum.ba</a>, your message and the contact details you provide are handled through the email service used for that conversation.</p>
-<p>External websites have their own privacy notices. For questions about privacy on this site, <a href="/contact/">contact us</a>.</p>
+<p>External websites have their own privacy notices. If you have a question about privacy on this site, email me at <a href="mailto:almir@optimum.ba">almir@optimum.ba</a>.</p>
 </Information>
+<style>
+  .measurement-controls .measurement-status { margin: 12px 0 0; }
+  .measurement-controls .measurement-status:empty { margin: 0; }
+</style>

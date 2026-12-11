@@ -6,10 +6,10 @@ A practical course with Almir Sarajčić for people learning to write, test and
 improve their own skills, rules and workflows with coding agents. The page
 presents the working curriculum, lesson format and founding beta plan.
 
-The purchase buttons and Sign in open `https://course.vibecodingforadults.com/`,
-which routes visitors into the sign-in and paid-access flow. All lesson content
-requires payment. Videos are forthcoming as of 12 November 2026. Lesson targets
-are 10–15 minutes of video, 10 minutes of practice and 30 minutes of homework.
+The Buy buttons post to the course app, which opens Stripe Checkout. The Sign in
+link opens the course app for returning learners. All lesson content requires
+payment. Lesson targets are 10–15 minutes of video, 10 minutes of practice and
+30 minutes of homework.
 
 ## Start here
 
@@ -31,6 +31,11 @@ Use Node.js 22 or newer, then run `npm ci` and `npm run dev`. Build the exact
 static production output with `npm run build`; Cloudflare Pages publishes
 `dist/`.
 
+For the local checkout preview, run both `npm run build` and `npm run preview`
+with `PUBLIC_COURSE_ORIGIN=http://localhost:3111`. This lets the preview server's
+form policy match the local course app. The production headers in `dist/`
+always target the public course app and Stripe.
+
 Plausible loads only on the canonical apex hostname. Local and preview builds
 must not send analytics. The canonical production hostname is the apex;
 `www.vibecodingforadults.com` permanently redirects to it while preserving the
@@ -38,8 +43,10 @@ path and query string.
 
 Optional X ad measurement is off by default. `PUBLIC_X_AD_MEASUREMENT=true` at build time enables a consent prompt for X click IDs and withdrawal on the privacy page; the paired course platform feature must also be configured. Review the consent and actual pixel requests in isolation before activation. No purchase depends on consent.
 
-Both purchase buttons emit the Plausible custom event `Course access click`
-using the existing site-specific script and its `plausible-event-name` class.
+Set `PUBLIC_X_BUY_EVENT_ID` to the custom Buy Clicked event from Events Manager on pixel `rjojn` to count consented Buy submissions separately from Checkout Started. The Buy event stays off until a matching event ID is configured.
+
+Both Buy forms emit the Plausible custom event `Course access click` on submit
+using the existing site-specific script.
 Its matching custom-event goal belongs to the private `vibecodingforadults.com`
 Plausible property. This measures clicks toward paid access. A completed
 purchase requires separate fulfillment evidence. Keep account identifiers and

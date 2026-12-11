@@ -8,6 +8,7 @@ interface Props { analytics?: boolean; title?: string; description?: string; rob
 const { analytics = true, title = 'Vibe Coding for Adults — Build software with coding agents', description = 'Follow how I build a whole app with coding agents, and apply reusable skills and workflows to your own app. A course with Almir Sarajčić.', robots = 'index, follow' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://vibecodingforadults.com').href;
 const socialImage = new URL(socialCard.src, 'https://vibecodingforadults.com').href;
+const signIn = new URL('/login', import.meta.env.PUBLIC_COURSE_ORIGIN || 'https://course.vibecodingforadults.com').href;
 ---
 <!doctype html>
 <html lang="en">
@@ -55,14 +56,14 @@ const socialImage = new URL(socialCard.src, 'https://vibecodingforadults.com').h
     </script>}
   <AgentMetadata /></head>
   <body class="course-page">
-    {import.meta.env.PUBLIC_X_AD_MEASUREMENT === 'true' && <script is:inline src="/x-consent.js" defer></script>}
+    {import.meta.env.PUBLIC_X_AD_MEASUREMENT === 'true' && <script is:inline src="/x-consent.js?v=2" data-buy-event={import.meta.env.PUBLIC_X_BUY_EVENT_ID} defer></script>}
     <a class="skip" href="#main">Skip to content</a>
     <header class="course-header wrap">
       <a class="brand" href="/" aria-label="Vibe Coding for Adults home">
         <img class="brand-logo" src="/brand/logo-light.svg" width="260" height="70" alt="Vibe Coding for Adults" />
         <span class="brand-compact" aria-hidden="true"><img src="/brand/mark-light.svg" width="32" height="32" alt="" /><span>Vibe Coding<br />for Adults</span></span>
       </a>
-      <nav aria-label="Main navigation"><a href="/#course">Curriculum</a><a href="https://course.vibecodingforadults.com/">Sign in</a></nav>
+      <nav aria-label="Main navigation"><a href="/#course">Lessons</a><a href={signIn}>Sign in</a></nav>
     </header>
     <slot />
     <footer class="wrap"><div><p>A course by <a href="https://almirsarajcic.com">Almir Sarajčić</a></p><a href="mailto:almir@optimum.ba">almir@optimum.ba</a></div><SiteInformationLinks /><div><a href="https://github.com/KogenAI/vibecodingforadults.com">Website source</a><p>© 2026 Optimum Tech, LLC</p></div></footer>

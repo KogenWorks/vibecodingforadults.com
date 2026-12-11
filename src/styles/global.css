@@ -58,13 +58,15 @@ h3 { font-size: 23px; letter-spacing: -.02em; line-height: 1.25; }
 .button-secondary { background: transparent; border-color: var(--ink); }
 .button-secondary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 button.button { cursor: pointer; }
-.purchase-summary { max-width: 36ch; margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.hero-actions > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; }
+.purchase-summary { max-width: 47ch; margin: 10px 0 0; color: var(--muted); font-size: 15px; }
 .lesson-sample { padding: clamp(24px, 3vw, 42px); border-radius: 8px; background: var(--ink); color: var(--paper); }
-.lesson-sample .small-label { font-size: 15px; font-weight: 600; letter-spacing: 0; color: #ff9448; }
+.lesson-sample h2 { font-size: 22px; line-height: 1.2; }
 .lesson-sample p { margin: 18px 0 0; font-size: 17px; }
 .lesson-sample blockquote { margin: 22px 0; padding-left: 17px; border-left: 3px solid var(--orange); font-size: clamp(21px, 2.2vw, 28px); line-height: 1.32; }
 .measurement-notice { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0 0; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-size: 15px; }
-.measurement-notice p { margin: 0; max-width: 62ch; }
+.measurement-notice p { margin: 0; max-width: 62ch; line-height: 1.45; }
 .measurement-notice > div { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .course-section, .course-details { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); align-items: start; gap: clamp(40px, 6.5vw, 96px); padding-block: 62px; }
@@ -104,8 +106,10 @@ footer > div:last-child { text-align: right; }
   nav { gap: 16px; font-size: 15px; }
   h1 { font-size: clamp(42px, 9vw, 60px); margin-bottom: 18px; }
   .hero, .course-section, .course-details { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 38px; }
+  .hero { gap: 24px; padding-block: 26px 38px; }
   .hero h1 { text-wrap: wrap; }
-  .intro { font-size: 18px; margin-bottom: 21px; }
+  .intro { font-size: 18px; margin-bottom: 17px; }
+  .measurement-notice { gap: 8px 16px; padding: 12px; }
   .lesson-format { margin-top: 0; }
   footer { grid-template-columns: 1fr; gap: 20px; }
   footer > div:last-child { text-align: left; }
@@ -115,4 +119,5 @@ footer > div:last-child { text-align: right; }
   nav { gap: 12px; }
   .brand-compact { font-size: 13px; }
   h1 { font-size: 40px; }
+  .hero { padding-top: 14px; }
 }

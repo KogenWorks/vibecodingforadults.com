@@ -65,8 +65,7 @@
   const notice = document.createElement('aside');
   notice.setAttribute('aria-label', 'Optional ad measurement');
   notice.className = 'measurement-notice';
-  const actions = buyEvent ? 'this visit, Buy clicks, checkout starts and purchases' : 'this visit, checkout starts and purchases';
-  notice.innerHTML = `<p>Can I share ${actions} with X to measure my ads and show you course ads again on X? <a href="/privacy/">Privacy choices</a></p><div><button type="button" class="button button-secondary" data-yes>Allow</button><button type="button" class="button button-secondary" data-no>Not now</button></div>`;
+  notice.innerHTML = `<p>Can I share your activity here with X to measure my ads and show you course ads again? <a href="/privacy/">Privacy choices</a></p><div><button type="button" class="button button-secondary" data-yes>Allow</button><button type="button" class="button button-secondary" data-no>Not now</button></div>`;
   notice.querySelector('[data-yes]').addEventListener('click', () => {
     saveChoice(visit, 604800);
     notice.remove();

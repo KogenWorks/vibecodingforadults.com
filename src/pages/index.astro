@@ -13,7 +13,7 @@ const upcomingLessons = [
   'Keep one build session running',
 ];
 ---
-<Site title="Vibe Coding for Adults | Build and test with coding agents" description="Almir Sarajčić shows how he builds this course platform with coding agents. Practice giving agents context, writing reusable skills, and checking their work.">
+<Site title="Vibe Coding for Adults | Build and test apps with coding agents" description="Build and test an app alongside Almir Sarajčić. Start with three lessons on giving agents context, writing reusable skills, and checking their work.">
   <main id="main">
     <script is:inline>
       document.addEventListener('submit', (event) => {
@@ -32,17 +32,20 @@ const upcomingLessons = [
     <section class="hero wrap" aria-labelledby="headline">
       <div class="hero-copy">
         <p class="byline">A course by <a href="https://almirsarajcic.com">Almir Sarajčić</a></p>
-        <h1 id="headline">Build and test with coding agents</h1>
-        <p class="intro">If you’ve already tried a coding agent, bring an app you want to build or change. I use this course platform to show how I give agents context, turn repeated work into skills, and check what they build.</p>
-        <form method="post" action={checkout} data-course-access><button type="submit" class="button">Buy the course for $49</button></form>
-        <p class="purchase-summary">Start with three lessons. <a href="#bundle">Year-end bundle included</a>.</p>
+        <h1 id="headline">Build and test apps with coding agents</h1>
+        <p class="intro">Follow along as I build this course platform. Use your own app to practice giving agents context, writing skills and checking their work.</p>
+        <div class="hero-actions">
+          <form method="post" action={checkout} data-course-access><button type="submit" class="button">Buy the course for $49</button></form>
+          <a href="#lesson-example">Try an exercise</a>
+        </div>
+        <p class="purchase-summary">Three lessons now. <a href="#bundle">Bundle through Dec 31</a>.</p>
         <div data-x-measurement-slot></div>
       </div>
-      <aside class="lesson-sample" aria-labelledby="sample-title">
-        <h2 id="sample-title" class="small-label">From Lesson 1</h2>
-        <p>Give the agent a result it can check in the browser.</p>
+      <aside class="lesson-sample" id="lesson-example" aria-labelledby="sample-title">
+        <h2 id="sample-title">Try a browser check from Lesson 1</h2>
+        <p>Pick a form that adds an item and give your agent this check.</p>
         <blockquote>“When I submit this form, the new item should appear in the list and the form should clear.”</blockquote>
-        <p>Ask it to run the check and show you what happened.</p>
+        <p>Ask it to submit the form and show you the new row and the cleared fields.</p>
       </aside>
     </section>
     <section class="course-section wrap" id="course" aria-labelledby="course-title">
@@ -69,10 +72,10 @@ const upcomingLessons = [
     <section class="offer-band" id="bundle" aria-labelledby="bundle-title">
       <div class="course-details wrap">
         <div class="offer-checkout">
-          <h2>Season 1</h2>
+          <h2>Get Season 1</h2>
           <p id="checkout-error" class="checkout-error" role="status" hidden>Stripe Checkout didn’t open. Try again below.</p>
           <form method="post" action={checkout} data-course-access><button type="submit" class="button">Buy the course for $49</button></form>
-          <p class="purchase-summary">One payment through Stripe. Your sign-in link goes to the email you use at checkout.</p>
+          <p class="purchase-summary">One payment through Stripe. I’ll email your sign-in link to the address you use at checkout.</p>
         </div>
         <div class="bundle">
           <h3 id="bundle-title">Year-end bundle</h3>

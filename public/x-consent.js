@@ -1,12 +1,12 @@
-/* Optional, same-browser X ad measurement. Loaded only when the build flag is on. */
+/* Optional, same-browser X ad measurement and retargeting. Loaded only when the build flag is on. */
 (() => {
   const eventId = document.currentScript?.dataset.buyEvent;
   const buyEvent = /^tw-rjojn-[a-z0-9]+$/.test(eventId || '') ? eventId : undefined;
-  const cookies = ['vibe_x_click', 'vibe_x_funnel', 'vibe_x_buy'];
+  const cookies = ['vibe_x_click', 'vibe_x_funnel', 'vibe_x_buy', 'vibe_x_retarget'];
   const attrs = '; Path=/; Domain=.vibecodingforadults.com; Secure; SameSite=Lax';
-  function saveChoice(clickId, maxAge) {
+  function saveChoice(visit, maxAge) {
     for (const cookie of cookies) {
-      const value = cookie === 'vibe_x_buy' && !buyEvent ? '' : clickId;
+      const value = cookie === 'vibe_x_buy' && !buyEvent ? '' : visit;
       document.cookie = `${cookie}=${value}${attrs}; Max-Age=${value ? maxAge : 0}`;
     }
   }
@@ -14,11 +14,16 @@
     button.addEventListener('click', () => {
       saveChoice('', 0);
       const status = document.querySelector('[data-x-withdraw-status]');
-      if (status) status.textContent = 'X ad measurement is off in this browser.';
+      if (status) status.textContent = 'This site will stop sharing your activity with X in this browser.';
     });
   });
   if (location.hostname !== 'vibecodingforadults.com' || location.pathname !== '/') return;
-  const params = new URLSearchParams(location.search);
+  const url = new URL(location.href);
+  const params = url.searchParams;
+  if (params.has('x_retarget')) {
+    params.delete('x_retarget');
+    history.replaceState(history.state, '', url);
+  }
   const values = params.getAll('twclid');
   const clickId = values.length === 1 && /^[A-Za-z0-9_-]{1,256}$/.test(values[0]) ? values[0] : undefined;
   const taggedXAd = params.getAll('utm_source').length === 1 && params.get('utm_source') === 'x' &&
@@ -30,6 +35,8 @@
     return cookies.every(cookie => (cookie === 'vibe_x_buy' && !buyEvent) || active.includes(`${cookie}=${visit}`));
   }
   function startMeasurement() {
+    url.search = new URLSearchParams([['x_retarget', '1'], ...params]);
+    history.replaceState(history.state, '', url);
     const twq = (...args) => { if (twq.exe) twq.exe(...args); else twq.queue.push(args); };
     twq.queue = [];
     twq.version = '1.1';
@@ -59,7 +66,7 @@
   notice.setAttribute('aria-label', 'Optional ad measurement');
   notice.className = 'measurement-notice';
   const actions = buyEvent ? 'this visit, Buy clicks, checkout starts and purchases' : 'this visit, checkout starts and purchases';
-  notice.innerHTML = `<p>Can I share ${actions} with X to see how my ads are doing? <a href="/privacy/">Privacy choices</a></p><div><button type="button" class="button button-secondary" data-yes>Allow</button><button type="button" class="button button-secondary" data-no>Not now</button></div>`;
+  notice.innerHTML = `<p>Can I share ${actions} with X to measure my ads and show you course ads again on X? <a href="/privacy/">Privacy choices</a></p><div><button type="button" class="button button-secondary" data-yes>Allow</button><button type="button" class="button button-secondary" data-no>Not now</button></div>`;
   notice.querySelector('[data-yes]').addEventListener('click', () => {
     saveChoice(visit, 604800);
     notice.remove();

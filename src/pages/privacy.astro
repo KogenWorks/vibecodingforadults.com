@@ -8,12 +8,12 @@ const tracksBuyClicks = /^tw-rjojn-[a-z0-9]+$/.test(import.meta.env.PUBLIC_X_BUY
 <p>Cloudflare Pages hosts this website. Cloudflare receives the network information needed to deliver pages and protect the site. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a> for details.</p>
 <p>The site uses Plausible for website analytics. The About, Contact and Privacy pages do not load analytics. The <a href="https://plausible.io/data-policy">Plausible data policy</a> explains how it collects and handles analytics data.</p>
 {import.meta.env.PUBLIC_X_AD_MEASUREMENT === 'true' && <>
-  <h2>X ad measurement</h2>
-  <p>If you follow an X ad to this site, you can choose to share your visit, {tracksBuyClicks && 'clicks on Buy, '}checkout start and completed purchase with X. X receives information about your page, browser and connection. Purchase events include the amount, currency and a code for that purchase.</p>
+  <h2>X ad measurement and retargeting</h2>
+  <p>If you follow an X ad to this site, you can choose to share your visit, {tracksBuyClicks && 'clicks on Buy, '}checkout start and completed purchase with X. I use this to measure the ads and to show you course ads again on X. X receives information about your page, browser and connection. Purchase events include the amount, currency and a code for that purchase.</p>
   <p>This site remembers your choice and any X ad click ID in cookies for up to seven days. Measurement works in the browser you used to follow the ad. The purchase event is sent when you return from Stripe. A separate browser record helps prevent counting the same purchase again.</p>
-  <p>You can turn this off at any time without affecting course access.</p>
+  <p>Turn off sharing below at any time without affecting course access. To turn off personalized ads on X, follow <a href="https://help.x.com/en/safety-and-security/privacy-controls-for-tailored-ads">X’s privacy instructions</a>.</p>
   <div class="measurement-controls">
-    <button type="button" class="button button-secondary" data-x-withdraw>Turn off X ad measurement</button>
+    <button type="button" class="button button-secondary" data-x-withdraw>Stop sharing activity with X</button>
     <p class="measurement-status" data-x-withdraw-status role="status"></p>
   </div>
 </>}

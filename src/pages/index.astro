@@ -56,7 +56,6 @@ const upcomingLessons = [
         <details class="upcoming">
           <summary>Upcoming lessons</summary>
           <ol start="4">{upcomingLessons.map(title => <li>{title}</li>)}</ol>
-          <p>The rest of the season is included as it’s released.</p>
         </details>
       </div>
       <aside class="lesson-format" aria-labelledby="format-title">
@@ -71,15 +70,15 @@ const upcomingLessons = [
     <section class="offer-band" id="bundle" aria-labelledby="bundle-title">
       <div class="course-details wrap">
         <div class="offer-checkout">
-          <h2>Get Season 1</h2>
-          <p>For $49 you get the three lessons above and the rest of Season 1 as I release it.</p>
+          <h2>Get the course</h2>
+          <p>Start with the three lessons available now. New lessons are included as I publish them.</p>
           <p id="checkout-error" class="checkout-error" role="status" hidden>Stripe Checkout didn’t open. Try again below or <a href="mailto:almir@optimum.ba">email me</a> if it keeps happening.</p>
           <form method="post" action={checkout} data-course-access><button type="submit" class="button">Buy the course for $49</button></form>
-          <p class="purchase-summary">Pay once through Stripe. Your sign-in link goes to the email you use at checkout.</p>
+          <p class="purchase-summary">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout.</p>
         </div>
         <div class="bundle">
           <h3 id="bundle-title">Year-end bundle</h3>
-          <p>Buy Season 1 by <time datetime="2026-12-31">December 31, 2026</time> and you also get these extras. If you already bought the course, they’re included.</p>
+          <p>Buy the course by <time datetime="2026-12-31">December 31, 2026</time> and you also get these extras. If you already bought the course, they’re included.</p>
           <dl class="bundle-list">
             <div><dt>Companion ebook</dt><dd>You’ll get a copy when it’s published.</dd></div>
             <div><dt>Kogen Studio</dt><dd>One beta workspace for the app you build alongside the course.</dd></div>

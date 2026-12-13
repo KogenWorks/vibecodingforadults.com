@@ -5,7 +5,7 @@ import css from '../styles/global.css?raw';
 import socialCard from '../assets/social-card.png';
 
 interface Props { analytics?: boolean; title?: string; description?: string; robots?: string; }
-const { analytics = true, title = 'Vibe Coding for Adults — Build software with coding agents', description = 'Follow how I build a whole app with coding agents, and apply reusable skills and workflows to your own app. A course with Almir Sarajčić.', robots = 'index, follow' } = Astro.props;
+const { analytics = true, title = 'Vibe Coding for Adults — Build software with coding agents', description = 'Learn to give coding agents reusable instructions and check what they build with Almir Sarajčić.', robots = 'index, follow' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://vibecodingforadults.com').href;
 const socialImage = new URL(socialCard.src, 'https://vibecodingforadults.com').href;
 const signIn = new URL('/login', import.meta.env.PUBLIC_COURSE_ORIGIN || 'https://course.vibecodingforadults.com').href;
@@ -66,6 +66,6 @@ const signIn = new URL('/login', import.meta.env.PUBLIC_COURSE_ORIGIN || 'https:
       <nav aria-label="Main navigation"><a href="/#course">Lessons</a><a href={signIn}>Sign in</a></nav>
     </header>
     <slot />
-    <footer class="wrap"><div><p>A course by <a href="https://almirsarajcic.com">Almir Sarajčić</a></p><a href="mailto:almir@optimum.ba">almir@optimum.ba</a></div><SiteInformationLinks /><div><a href="https://github.com/KogenAI/vibecodingforadults.com">Website source</a><p>© 2026 Optimum Tech, LLC</p></div></footer>
+    <footer class="wrap"><div><p>A course by <a href="https://almirsarajcic.com">Almir Sarajčić</a></p><a href="mailto:almir@optimum.ba">almir@optimum.ba</a></div><SiteInformationLinks /><div><a href="https://github.com/KogenWorks/vibecodingforadults.com">Website source</a><p>© 2026 Optimum Tech, LLC</p></div></footer>
   </body>
 </html>

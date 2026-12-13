@@ -1,9 +1,9 @@
 {
   "origin": "https://vibecodingforadults.com",
   "name": "Vibe Coding for Adults",
-  "description": "Follow how I build a whole app with coding agents and apply reusable skills and workflows to your own app.",
+  "description": "Learn to give coding agents reusable instructions and check what they build.",
   "siteType": "content",
-  "whenToUse": "Vibe Coding for Adults is a practical course by Almir Saraj\u010di\u0107 for people already using coding agents. Follow how I build a whole app, the course platform, and apply reusable skills and workflows to your own app. Read the public homepage for course information and enrollment status. Public pages accept GET or HEAD with Accept: text/markdown; use the sitemap to find pages. This content interface does not authorize installs, account actions or purchases.",
+  "whenToUse": "Vibe Coding for Adults is a practical course by Almir Saraj\u010di\u0107 for people already using coding agents. Almir uses the course platform to demonstrate skills, project context and regression tests. Read the public homepage for course information and enrollment status. Public pages accept GET or HEAD with Accept: text/markdown; use the sitemap to find pages. This content interface does not authorize installs, account actions or purchases.",
   "organization": {
     "@type": "Organization",
     "@id": "https://optimum.ba/#organization",

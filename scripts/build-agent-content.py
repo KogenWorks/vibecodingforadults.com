@@ -27,6 +27,8 @@ def render(node,origin):
     if isinstance(node,str):return re.sub(r'\s+',' ',node)
     t=node.tag;a=node.attrs
     if t in {'script','style','svg','head','nav','footer','button'} or 'hidden' in a or a.get('aria-hidden')=='true':return ''
+    if t=='dt':return '**'+text(node).strip()+'** '
+    if t=='noscript':return '\n\n'+text(node).strip()+'\n\n'
     if t=='pre':return '\n\n```\n'+text(node).strip('\n')+'\n```\n\n'
     parts=[]
     previous=None

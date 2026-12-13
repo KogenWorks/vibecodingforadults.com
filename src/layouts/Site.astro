@@ -47,7 +47,7 @@ const signIn = new URL('/login', import.meta.env.PUBLIC_COURSE_ORIGIN || 'https:
         window.plausible.init = window.plausible.init || function (options) {
           window.plausible.o = options || {};
         };
-        window.plausible.init();
+        window.plausible.init({ formSubmissions: false });
         const script = document.createElement('script');
         script.async = true;
         script.src = 'https://plausible.io/js/pa-LX8snwFJPEFRR8Mb52giC.js';
@@ -56,7 +56,7 @@ const signIn = new URL('/login', import.meta.env.PUBLIC_COURSE_ORIGIN || 'https:
     </script>}
   <AgentMetadata /></head>
   <body class="course-page">
-    {import.meta.env.PUBLIC_X_AD_MEASUREMENT === 'true' && <script is:inline src="/x-consent.js?v=5" data-buy-event={import.meta.env.PUBLIC_X_BUY_EVENT_ID} defer></script>}
+    {import.meta.env.PUBLIC_X_AD_MEASUREMENT === 'true' && <script is:inline src="/x-consent.js?v=6" data-buy-event={import.meta.env.PUBLIC_X_BUY_EVENT_ID} defer></script>}
     <a class="skip" href="#main">Skip to content</a>
     <header class="course-header wrap">
       <a class="brand" href="/" aria-label="Vibe Coding for Adults home">

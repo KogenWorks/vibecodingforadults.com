@@ -44,6 +44,7 @@
     retry.textContent = fixed ? 'Start over' : 'Try the fixed version';
     retry.hidden = false;
     retry.focus({ preventScroll: true });
+    document.dispatchEvent(new CustomEvent('exercise-step', { detail: fixed }));
   });
 
   retry.addEventListener('click', () => {

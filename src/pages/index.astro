@@ -20,6 +20,7 @@ const upcomingLessons = [
       document.addEventListener('submit', (event) => {
         if (!event.target.matches('[data-course-access]')) return;
         window.plausible?.('Course access click');
+        window.plausible?.(event.target.dataset.courseAccess);
       });
       document.addEventListener('formdata', (event) => {
         if (!event.target.matches('[data-course-access]')) return;
@@ -36,7 +37,7 @@ const upcomingLessons = [
         <h1 id="headline">Build and test apps with coding agents</h1>
         <p class="intro">As I build this course website, I’ll show you how I turn instructions I keep repeating into skills and test what the agent builds. You’ll try each step on your own project.</p>
         <div class="hero-actions">
-          <form method="post" action={checkout} data-course-access><button type="submit" class="button">Buy the course for $49</button></form>
+          <form method="post" action={checkout} data-course-access="Buy Hero"><button type="submit" class="button">Buy the course for $49</button></form>
           <a href="#lesson-example" class="plausible-event-name=Lesson+Exercise+Click">Try an exercise</a>
         </div>
         <p class="purchase-summary">Three lessons now. <a href="#bundle">Year-end bundle through Dec 31</a>.</p>
@@ -73,7 +74,7 @@ const upcomingLessons = [
           <h2>Get the course</h2>
           <p>Start with the three lessons available now. New lessons are included as I publish them.</p>
           <p id="checkout-error" class="checkout-error" role="status" hidden>Stripe Checkout didn’t open. Try again below or <a href="mailto:almir@optimum.ba">email me</a> if it keeps happening.</p>
-          <form method="post" action={checkout} data-course-access><button type="submit" class="button">Buy the course for $49</button></form>
+          <form method="post" action={checkout} data-course-access="Buy Bundle"><button type="submit" class="button">Buy the course for $49</button></form>
           <p class="purchase-summary">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout.</p>
         </div>
         <div class="bundle">
@@ -90,6 +91,63 @@ const upcomingLessons = [
       </div>
     </section>
     <script is:inline>
+      const recorded = new Set();
+      function recordOnce(name) {
+        if (recorded.has(name)) return;
+        recorded.add(name);
+        window.plausible?.(name);
+        document.dispatchEvent(new CustomEvent('course-engagement', { detail: name }));
+      }
+
+      const video = document.querySelector('.trailer');
+      video.addEventListener('playing', () => recordOnce('Trailer Started'));
+      function measurePlayback() {
+        const ranges = video.played;
+        let watched = 0;
+        for (let i = 0; i < ranges.length; i++) {
+          watched += ranges.end(i) - ranges.start(i);
+        }
+        if (!video.duration) return;
+        for (const milestone of [25, 50, 75]) {
+          if (watched / video.duration >= milestone / 100) recordOnce('Trailer ' + milestone + '%');
+        }
+        if (video.ended && watched / video.duration >= 0.95) recordOnce('Trailer Completed');
+      }
+      video.addEventListener('timeupdate', measurePlayback);
+      video.addEventListener('ended', measurePlayback);
+
+      document.addEventListener('exercise-step', event => {
+        recordOnce(event.detail ? 'Exercise Completed' : 'Exercise Started');
+      });
+      const upcoming = document.querySelector('.upcoming');
+      upcoming.addEventListener('toggle', () => {
+        if (upcoming.open) recordOnce('Upcoming Lessons Opened');
+      });
+
+      function trackSection(selector, name) {
+        const section = document.querySelector(selector);
+        let timer;
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            clearTimeout(timer);
+            if (entry.intersectionRatio < 0.5) continue;
+            timer = setTimeout(() => {
+              recordOnce(name);
+              observer.disconnect();
+            }, 1000);
+          }
+        }, { threshold: 0.5 });
+        function updateVisibility() {
+          clearTimeout(timer);
+          observer.disconnect();
+          if (!document.hidden && !recorded.has(name)) observer.observe(section);
+        }
+        document.addEventListener('visibilitychange', updateVisibility);
+        updateVisibility();
+      }
+      trackSection('.lesson-list', 'Lessons Viewed');
+      trackSection('.bundle', 'Bundle Viewed');
+
       if (new URLSearchParams(location.search).get('checkout') === 'unavailable') {
         document.getElementById('checkout-error').hidden = false;
       }

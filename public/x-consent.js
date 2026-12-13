@@ -2,7 +2,7 @@
 (() => {
   const eventId = document.currentScript?.dataset.buyEvent;
   const buyEvent = /^tw-rjojn-[a-z0-9]+$/.test(eventId || '') ? eventId : undefined;
-  const cookies = ['vibe_x_click', 'vibe_x_funnel', 'vibe_x_buy', 'vibe_x_retarget'];
+  const cookies = ['vibe_x_click', 'vibe_x_funnel', 'vibe_x_buy', 'vibe_x_retarget', 'vibe_x_engagement'];
   const attrs = '; Path=/; Domain=.vibecodingforadults.com; Secure; SameSite=Lax';
   function saveChoice(visit, maxAge) {
     for (const cookie of cookies) {
@@ -43,6 +43,17 @@
     window.twq = twq;
     twq('config', 'rjojn');
 
+    const engagement = new Map([
+      ['Trailer Started', 'tw-rjojn-rn9lo'],
+      ['Trailer Completed', 'tw-rjojn-rn9li'],
+      ['Exercise Started', 'tw-rjojn-rn9lp'],
+      ['Exercise Completed', 'tw-rjojn-rn9ln'],
+    ]);
+    document.addEventListener('course-engagement', event => {
+      const tag = engagement.get(event.detail);
+      if (tag && allowed()) twq('event', tag, clickId ? { twclid: clickId } : {});
+    });
+
     if (buyEvent) {
       document.addEventListener('submit', (event) => {
         if (!event.target.matches('[data-course-access]')) return;
@@ -65,7 +76,7 @@
   const notice = document.createElement('aside');
   notice.setAttribute('aria-label', 'Optional ad measurement');
   notice.className = 'measurement-notice';
-  notice.innerHTML = `<p>Can I share your activity here with X to measure my ads and show you course ads again? <a href="/privacy/">Privacy choices</a></p><div><button type="button" class="button button-secondary" data-yes>Allow</button><button type="button" class="button button-secondary" data-no>Not now</button></div>`;
+  notice.innerHTML = `<p>Can I share your visit, trailer and exercise activity, and purchase activity with X to measure my ads and show you course ads again? <a href="/privacy/">Privacy choices</a></p><div><button type="button" class="button button-secondary" data-yes>Allow</button><button type="button" class="button button-secondary" data-no>Not now</button></div>`;
   notice.querySelector('[data-yes]').addEventListener('click', () => {
     saveChoice(visit, 604800);
     notice.remove();

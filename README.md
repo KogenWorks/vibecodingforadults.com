@@ -46,8 +46,19 @@ Optional X ad measurement is off by default. `PUBLIC_X_AD_MEASUREMENT=true` at b
 Set `PUBLIC_X_BUY_EVENT_ID` to the custom Buy Clicked event from Events Manager on pixel `rjojn` to count consented Buy submissions separately from Checkout Started. The Buy event stays off until a matching event ID is configured.
 
 Both Buy forms emit the Plausible custom event `Course access click` on submit
-using the existing site-specific script.
-Its matching custom-event goal belongs to the private `vibecodingforadults.com`
+plus one placement goal, `Buy Hero` or `Buy Bundle`. Use the aggregate for totals.
+Automatic form tracking is off so practice submissions do not look like leads.
+
+The homepage counts trailer starts, 25%, 50%, 75% and completion once per page
+load. Completion requires reaching the end with at least 95% played. Exercise
+start means a valid submission and completion means a successful retry. The
+exercise link click is separate. Section views require half the lesson list
+or bundle visible for one second in a foreground tab. Opening upcoming lessons
+counts separately. Only starts and completions of the trailer and exercise
+are also sent to X after opt-in, alongside existing ad funnel events. Never
+send practice text. Verify these events by intercepting analytics and checkout
+requests in a browser on the production hostname with consent on and off.
+The matching custom-event goals belong to the private `vibecodingforadults.com`
 Plausible property. This measures clicks toward paid access. A completed
 purchase requires separate fulfillment evidence. Keep account identifiers and
 personal data out of event properties. Goal setup/readback status is recorded

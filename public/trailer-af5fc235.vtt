@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.167 --> 00:00:02.167
+If you use a coding agent,
+
+2
+00:00:02.167 --> 00:00:05.167
+you’ve probably had to explain the same thing twice.
+
+3
+00:00:05.767 --> 00:00:07.900
+I wanted to see what would happen
+
+4
+00:00:07.900 --> 00:00:10.467
+if I taught it how I wanted the work done,
+
+5
+00:00:10.867 --> 00:00:13.533
+then checked whether it could actually do it.
+
+6
+00:00:14.067 --> 00:00:15.867
+In Vibe Coding for Adults,
+
+7
+00:00:15.900 --> 00:00:19.300
+I used the course website itself as the project.
+
+8
+00:00:19.833 --> 00:00:22.000
+I ask the agent to build a skill,
+
+9
+00:00:22.033 --> 00:00:25.467
+try it on real tasks, and improve it when it misses.
+
+10
+00:00:26.300 --> 00:00:29.033
+Then I set up a conversation I can reuse
+
+11
+00:00:29.100 --> 00:00:32.933
+so the next feature doesn’t start with another tour of the project.
+
+12
+00:00:33.500 --> 00:00:35.167
+Here I change one heading.
+
+13
+00:00:35.900 --> 00:00:38.867
+The check fails as soon as the agent finishes.
+
+14
+00:00:39.300 --> 00:00:42.067
+I put the heading back and the check passes.
+
+15
+00:00:42.667 --> 00:00:45.867
+You can try the same things on whatever you’re building.

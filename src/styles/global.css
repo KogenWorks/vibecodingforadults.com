@@ -61,7 +61,8 @@ button.button { cursor: pointer; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .hero-actions > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; }
 .purchase-summary { max-width: 47ch; margin: 10px 0 0; color: var(--muted); font-size: 15px; }
-.lesson-sample { padding: clamp(24px, 3vw, 42px); border-radius: 8px; background: var(--ink); color: var(--paper); }
+.trailer { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--ink); }
+.lesson-sample { grid-column: 1 / -1; padding: clamp(24px, 3vw, 42px); border-radius: 8px; background: var(--ink); color: var(--paper); }
 .lesson-sample h2 { font-size: 22px; line-height: 1.2; }
 .lesson-sample p { margin: 18px 0 0; font-size: 17px; }
 .lesson-sample blockquote { margin: 22px 0; padding-left: 17px; border-left: 3px solid var(--orange); font-size: clamp(21px, 2.2vw, 28px); line-height: 1.32; }

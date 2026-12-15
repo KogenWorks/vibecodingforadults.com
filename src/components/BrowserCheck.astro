@@ -16,6 +16,7 @@
     <ul aria-label="Tasks"><li>Buy bread</li></ul>
     <p role="status"></p>
     <button type="button" class="retry" hidden>Try the fixed version</button>
+    <a class="sample-next" href="#course" hidden>See the course lessons</a>
   </div>
   <noscript>Enable JavaScript to try the form. If the task appears but the input still contains the same text, the second check failed.</noscript>
 </aside>
@@ -25,6 +26,7 @@
   const task = form.querySelector('input')!;
   const add = form.querySelector('button')!;
   const retry = example.querySelector<HTMLButtonElement>('.retry')!;
+  const next = example.querySelector<HTMLAnchorElement>(".sample-next")!;
   const result = example.querySelector<HTMLElement>('[role="status"]')!;
   const list = example.querySelector('ul')!;
   let fixed = false;
@@ -43,6 +45,7 @@
       : 'The task appeared, but the text stayed in the box. If you only checked the list, you’d miss the bug.';
     retry.textContent = fixed ? 'Start over' : 'Try the fixed version';
     retry.hidden = false;
+    next.hidden = !fixed;
     retry.focus({ preventScroll: true });
     document.dispatchEvent(new CustomEvent('exercise-step', { detail: fixed }));
   });
@@ -54,6 +57,7 @@
     task.readOnly = false;
     add.disabled = false;
     retry.hidden = true;
+    next.hidden = true;
     result.textContent = fixed ? 'Now press Add task again. Check the list and the text box.' : '';
     add.focus();
   });
@@ -82,6 +86,7 @@
   button:disabled { background: var(--line); border-color: var(--line); cursor: default; }
   ul { margin: 16px 0 0; padding-left: 22px; overflow-wrap: anywhere; }
   p:empty { margin: 0; }
+  .sample-next:not([hidden]) { display: block; width: fit-content; padding-block: 10px; font-weight: 600; }
   .retry { background: none; border: 0; color: inherit; padding: 10px 0; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 820px) {
     .lesson-sample { grid-template-columns: minmax(0, 1fr); }

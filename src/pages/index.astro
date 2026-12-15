@@ -6,10 +6,10 @@ const availableLessons = [
   ['01', 'Make your first skill reliable', 'Ask your agent to turn a task you repeat into a reusable skill. Test it on an example it hasn’t seen.'],
   ['02', 'Context management for coding agents', 'Give your agent a tour of your project once. Start each feature from a copy of that conversation.'],
   ['03', 'Verify the changes', 'Turn a feature you rely on into a test. Have your agent run it after each change.'],
+  ['04', 'Add a separate review pass', 'Give a second agent your original request and the changes. See what it catches after the tests pass.'],
 ];
 const upcomingLessons = [
   'Let another agent prepare a lesson draft',
-  'Add a separate review pass',
   'Shape a feature and build it with Kogen',
   'Keep one build session running',
 ];
@@ -35,17 +35,25 @@ const upcomingLessons = [
       <div class="hero-copy">
         <p class="byline">A course by <a href="https://almirsarajcic.com">Almir Sarajčić</a></p>
         <h1 id="headline">Build and test apps with coding agents</h1>
-        <p class="intro">As I build this course website, I’ll show you how I turn instructions I keep repeating into skills and test what the agent builds. You’ll try each step on your own project.</p>
+        <p class="intro">Teach your agent to check its own work. I’ll show you how I set up a test that runs every time the agent finishes a change to this site.</p>
+      </div>
+      <div class="demo">
+        <div class="player">
+          <video class="trailer" aria-label="Course preview with Almir Sarajčić, 50 seconds" controls playsinline preload="none" width="1280" height="720" poster="/trailer-af5fc235.jpg" src="/trailer-af5fc235.mp4">
+            <track kind="captions" srclang="en" label="English" src="/trailer-af5fc235.vtt" />
+          </video>
+          <button type="button" class="play" hidden><span>Watch the 50-second demo</span></button>
+        </div>
+        <p role="status" class="media-error" hidden>Video didn’t load. <a href="/trailer-af5fc235.mp4">Open the video directly</a></p>
+      </div>
+      <div class="enroll">
         <div class="hero-actions">
           <form method="post" action={checkout} data-course-access="Buy Hero"><button type="submit" class="button">Buy the course for $49</button></form>
-          <a href="#lesson-example" class="plausible-event-name=Lesson+Exercise+Click">Try an exercise</a>
+          <a href="#lesson-example" class="plausible-event-name=Lesson+Exercise+Click">Try the free exercise</a>
         </div>
-        <p class="purchase-summary">Three lessons now. <a href="#bundle">Year-end bundle through Dec 31</a>.</p>
+        <p class="purchase-summary">{availableLessons.length} lessons now. <a href="#bundle">Year-end bundle through Dec 31</a>.</p>
         <div data-x-measurement-slot></div>
       </div>
-      <video class="trailer" aria-label="Course preview with Almir Sarajčić, 50 seconds" controls playsinline preload="none" width="1280" height="720" poster="/trailer-af5fc235.jpg" src="/trailer-af5fc235.mp4">
-        <track kind="captions" srclang="en" label="English" src="/trailer-af5fc235.vtt" />
-      </video>
       <BrowserCheck />
     </section>
     <section class="course-section wrap" id="course" aria-labelledby="course-title">
@@ -56,7 +64,7 @@ const upcomingLessons = [
         </ol>
         <details class="upcoming">
           <summary>Upcoming lessons</summary>
-          <ol start="4">{upcomingLessons.map(title => <li>{title}</li>)}</ol>
+          <ol start={availableLessons.length + 1}>{upcomingLessons.map(title => <li>{title}</li>)}</ol>
         </details>
       </div>
       <aside class="lesson-format" aria-labelledby="format-title">
@@ -72,7 +80,7 @@ const upcomingLessons = [
       <div class="course-details wrap">
         <div class="offer-checkout">
           <h2>Get the course</h2>
-          <p>Start with the three lessons available now. New lessons are included as I publish them.</p>
+          <p>Bring a project and a coding agent. You get all {availableLessons.length} lessons now and new lessons as I publish them.</p>
           <p id="checkout-error" class="checkout-error" role="status" hidden>Stripe Checkout didn’t open. Try again below or <a href="mailto:almir@optimum.ba">email me</a> if it keeps happening.</p>
           <form method="post" action={checkout} data-course-access="Buy Bundle"><button type="submit" class="button">Buy the course for $49</button></form>
           <p class="purchase-summary">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout.</p>
@@ -92,15 +100,40 @@ const upcomingLessons = [
     </section>
     <script is:inline>
       const recorded = new Set();
-      function recordOnce(name) {
+      function recordOnce(name, options) {
         if (recorded.has(name)) return;
         recorded.add(name);
-        window.plausible?.(name);
+        window.plausible?.(name, options);
         document.dispatchEvent(new CustomEvent('course-engagement', { detail: name }));
       }
 
       const video = document.querySelector('.trailer');
-      video.addEventListener('playing', () => recordOnce('Trailer Started'));
+      const play = document.querySelector('.play');
+      const mediaError = document.querySelector('.media-error');
+      function reportFailure() {
+        mediaError.hidden = false;
+        recordOnce('Trailer Error', { interactive: false });
+      }
+      video.addEventListener('error', () => {
+        if (video.error?.code !== MediaError.MEDIA_ERR_ABORTED) reportFailure();
+      });
+      video.addEventListener('playing', () => {
+        mediaError.hidden = true;
+        play.hidden = true;
+        video.controls = true;
+        recordOnce('Trailer Started');
+      });
+      play.addEventListener('click', () => {
+        recordOnce('Trailer Play Click');
+        play.hidden = true;
+        video.controls = true;
+        video.focus({ preventScroll: true });
+        video.play().catch(error => {
+          if (error.name !== 'AbortError') reportFailure();
+        });
+      });
+      video.controls = false;
+      play.hidden = false;
       function measurePlayback() {
         const ranges = video.played;
         let watched = 0;
@@ -124,7 +157,7 @@ const upcomingLessons = [
         if (upcoming.open) recordOnce('Upcoming Lessons Opened');
       });
 
-      function trackSection(selector, name) {
+      function trackSection(selector, name, options) {
         const section = document.querySelector(selector);
         let timer;
         const observer = new IntersectionObserver(entries => {
@@ -132,7 +165,7 @@ const upcomingLessons = [
             clearTimeout(timer);
             if (entry.intersectionRatio < 0.5) continue;
             timer = setTimeout(() => {
-              recordOnce(name);
+              recordOnce(name, options);
               observer.disconnect();
             }, 1000);
           }
@@ -145,6 +178,7 @@ const upcomingLessons = [
         document.addEventListener('visibilitychange', updateVisibility);
         updateVisibility();
       }
+      trackSection('.trailer', 'Trailer Viewed', { interactive: false });
       trackSection('.lesson-list', 'Lessons Viewed');
       trackSection('.bundle', 'Bundle Viewed');
 

@@ -49,6 +49,12 @@ Both Buy forms emit the Plausible custom event `Course access click` on submit
 plus one placement goal, `Buy Hero` or `Buy Bundle`. Use the aggregate for totals.
 Automatic form tracking is off so practice submissions do not look like leads.
 
+The first explicit demo button press records `Trailer Play Click`. Only playback
+records `Trailer Started`. `Trailer Viewed` requires 50% visibility for one
+second in the foreground. `Trailer Error` records a media error or a rejected
+play attempt, excluding normal cancellation. These three diagnostic events
+count once per page in Plausible only. Views and errors are non-interactive.
+
 The homepage counts trailer starts, 25%, 50%, 75% and completion once per page
 load. Completion requires reaching the end with at least 95% played. Exercise
 start means a valid submission and completion means a successful retry. The

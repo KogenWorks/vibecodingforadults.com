@@ -25,7 +25,7 @@ const upcomingLessons = [
       document.addEventListener('formdata', (event) => {
         if (!event.target.matches('[data-course-access]')) return;
         const query = new URLSearchParams(location.search);
-        for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+        for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
           const values = query.getAll(key);
           if (values.length === 1 && /^[a-z][a-z0-9_-]{0,63}$/.test(values[0])) event.formData.set(key, values[0]);
         }

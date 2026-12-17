@@ -27,7 +27,7 @@ const upcomingLessons = [
         const query = new URLSearchParams(location.search);
         for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
           const values = query.getAll(key);
-          if (values.length === 1 && /^[a-z][a-z0-9_-]{0,63}$/.test(values[0])) event.formData.set(key, values[0]);
+          if (values.length === 1 && (key === 'utm_term' ? /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/ : /^[a-z][a-z0-9_-]{0,63}$/).test(values[0])) event.formData.set(key, values[0]);
         }
       }, true);
     </script>

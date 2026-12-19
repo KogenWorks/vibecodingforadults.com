@@ -80,13 +80,10 @@ button.button { cursor: pointer; }
 .course-section { border-top: 1px solid var(--line); }
 .lesson-list { list-style: none; margin: 22px 0 0; padding: 0; }
 .lesson-list li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 12px; padding-block: 15px; border-bottom: 1px solid var(--line); }
-.lesson-list h3 { font-size: 21px; }
+.lesson-list h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-size: 21px; }
 .lesson-list p { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
 .lesson-number { font-size: 15px; color: var(--muted); font-weight: 600; padding-top: 1px; }
-.upcoming { margin-top: 16px; font-size: 16px; }
-.upcoming summary { width: fit-content; display: list-item; padding: 8px 0; cursor: pointer; font-weight: 600; }
-.upcoming ol { margin: 10px 0; padding-left: 26px; }
-.upcoming p { margin: 0; color: var(--muted); }
+.lesson-status { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .lesson-format { margin-top: 8px; border-left: 1px solid var(--line); padding-left: 24px; }
 .lesson-format ul { margin: 12px 0 0; padding-left: 20px; font-size: 17px; }
 .lesson-format li + li { margin-top: 6px; }

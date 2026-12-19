@@ -2,17 +2,15 @@
 import BrowserCheck from '../components/BrowserCheck.astro';
 import Site from '../layouts/Site.astro';
 const checkout = new URL('/buy', import.meta.env.PUBLIC_COURSE_ORIGIN || 'https://course.vibecodingforadults.com').href;
-const availableLessons = [
-  ['01', 'Make your first skill reliable', 'Ask your agent to turn a task you repeat into a reusable skill. Test it on an example it hasn’t seen.'],
-  ['02', 'Context management for coding agents', 'Give your agent a tour of your project once. Start each feature from a copy of that conversation.'],
-  ['03', 'Verify the changes', 'Turn a feature you rely on into a test. Have your agent run it after each change.'],
-  ['04', 'Add a separate review pass', 'Give a second agent your original request and the changes. See what it catches after the tests pass.'],
-  ['05', 'Shape a feature before you build it', 'Decide what to build and what to leave out before coding. Test the interaction with a prototype and save the questions as a skill.'],
+const lessons = [
+  { number: '01', title: 'Make your first skill reliable', description: 'Ask your agent to turn a task you repeat into a reusable skill. Test it on an example it hasn’t seen.' },
+  { number: '02', title: 'Context management for coding agents', description: 'Give your agent a tour of your project once. Start each feature from a copy of that conversation.' },
+  { number: '03', title: 'Verify the changes', description: 'Turn a feature you rely on into a test. Have your agent run it after each change.' },
+  { number: '04', title: 'Add a separate review pass', description: 'Give a second agent your original request and the changes. See what it catches after the tests pass.' },
+  { number: '05', title: 'Shape a feature before you build it', description: 'Decide what to build and what to leave out before coding. Test the interaction with a prototype and save the questions as a skill.' },
+  { number: '06', title: 'Run a build loop from a queue', description: 'Fill a queue of shaped work in one session while a loop builds and checks each item in another.', comingSoon: true },
 ];
-const upcomingLessons = [
-  'Let another agent prepare a lesson draft',
-  'Keep one build session running',
-];
+const publishedCount = lessons.filter((lesson) => !lesson.comingSoon).length;
 ---
 <Site title="Vibe Coding for Adults | Build and test apps with coding agents" description="Learn to write reusable skills, give coding agents context and check their work as Almir Sarajčić builds the course website.">
   <main id="main">
@@ -51,21 +49,25 @@ const upcomingLessons = [
           <form method="post" action={checkout} data-course-access="Buy Hero"><button type="submit" class="button">Buy the course for $49</button></form>
           <a href="#lesson-example" class="plausible-event-name=Lesson+Exercise+Click">Try the free exercise</a>
         </div>
-        <p class="purchase-summary">{availableLessons.length} lessons now. <a href="#bundle">Year-end bundle through Dec 31</a>.</p>
+        <p class="purchase-summary">{publishedCount} of {lessons.length} lessons out now. <a href="#bundle">Year-end bundle through Dec 31</a>.</p>
         <div data-x-measurement-slot></div>
       </div>
       <BrowserCheck />
     </section>
     <section class="course-section wrap" id="course" aria-labelledby="course-title">
       <div>
-        <h2 id="course-title">Lessons available now</h2>
+        <h2 id="course-title">Lessons</h2>
         <ol class="lesson-list">
-          {availableLessons.map(([number, title, description]) => <li><span class="lesson-number" aria-hidden="true">{number}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}
+          {lessons.map(({ number, title, description, comingSoon }) => (
+            <li>
+              <span class="lesson-number" aria-hidden="true">{number}</span>
+              <div>
+                <h3>{title}{comingSoon && <span class="lesson-status">coming soon</span>}</h3>
+                <p>{description}</p>
+              </div>
+            </li>
+          ))}
         </ol>
-        <details class="upcoming">
-          <summary>Upcoming lessons</summary>
-          <ol start={availableLessons.length + 1}>{upcomingLessons.map(title => <li>{title}</li>)}</ol>
-        </details>
       </div>
       <aside class="lesson-format" aria-labelledby="format-title">
         <h3 id="format-title">In each lesson</h3>
@@ -80,7 +82,7 @@ const upcomingLessons = [
       <div class="course-details wrap">
         <div class="offer-checkout">
           <h2>Get the course</h2>
-          <p>Bring a project and a coding agent. You get all {availableLessons.length} lessons now and new lessons as I publish them.</p>
+          <p>Bring a project and a coding agent. You get {publishedCount} lessons now and the final lesson as soon as it’s published.</p>
           <p id="checkout-error" class="checkout-error" role="status" hidden>Stripe Checkout didn’t open. Try again below or <a href="mailto:almir@optimum.ba">email me</a> if it keeps happening.</p>
           <form method="post" action={checkout} data-course-access="Buy Bundle"><button type="submit" class="button">Buy the course for $49</button></form>
           <p class="purchase-summary">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout.</p>
@@ -151,10 +153,6 @@ const upcomingLessons = [
 
       document.addEventListener('exercise-step', event => {
         recordOnce(event.detail ? 'Exercise Completed' : 'Exercise Started');
-      });
-      const upcoming = document.querySelector('.upcoming');
-      upcoming.addEventListener('toggle', () => {
-        if (upcoming.open) recordOnce('Upcoming Lessons Opened');
       });
 
       function trackSection(selector, name, options) {

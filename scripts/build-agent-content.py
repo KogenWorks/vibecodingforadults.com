@@ -38,6 +38,7 @@ def render(node,origin):
         parts.append(rendered)
         if rendered:previous=child
     body=''.join(parts)
+    if a.get('class')=='lesson-status':return ' '+body
     if t=='a' and a.get('href') and body.strip():
         label=re.sub(r'\s+',' ',body).strip();heading=re.match(r'^(#{1,6} )',label);prefix=heading.group(0) if heading else ''
         label=label[len(prefix):].replace('[','\\[').replace(']','\\]');link=prefix+'['+label+']('+urljoin(origin,a['href'])+')'
@@ -72,10 +73,12 @@ for page in dist.rglob('*.html'):
 # Existing themed exports and instructions remain authored; append a dedicated, discoverable guide.
 llms=dist/'llms.txt';existing=llms.read_text() if llms.exists() else '# '+config['name']+'\n\n'+config['description']+'\n'
 if '## When to use' not in existing:existing+='\n## When to use\n\n'+config['whenToUse']+'\n\n'
-existing+='\n## Public site resources\n\n- [Homepage Markdown]('+origin+'/agent-content/index.md)\n- [About]('+origin+'/about/)\n- [Contact]('+origin+'/contact/)\n- [Privacy]('+origin+'/privacy/)\n- [Sitemap]('+origin+'/sitemap.xml)\n'
+existing+='\n## Public site resources\n\n- [Homepage Markdown]('+origin+'/index.md)\n- [About]('+origin+'/about/)\n- [Contact]('+origin+'/contact/)\n- [Privacy]('+origin+'/privacy/)\n- [Sitemap]('+origin+'/sitemap.xml)\n'
 llms.write_text(existing)
 headers=dist/'_headers';body=headers.read_text() if headers.exists() else ''
-if '/*.md\n  Content-Type: text/markdown;' not in body:body+='\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n'
+body+=f'\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n  Link: <{origin}/:splat/>; rel="canonical"\n'
+body+=f'\n/index.md\n  ! Link\n  Link: <{origin}/>; rel="canonical"\n'
+body+='\n/agent-content/*\n  ! Link\n  X-Robots-Tag: noindex\n'
 body+='\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n'
 headers.write_text(body)
 print('Generated page Markdown and agent guide from built HTML')

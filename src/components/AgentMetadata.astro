@@ -3,8 +3,19 @@ import site from '../../agent-site.json';
 const canonical = new URL(Astro.url.pathname, site.origin).href;
 const isHome = Astro.url.pathname === '/';
 const markdownPath = isHome ? '/index.md' : Astro.url.pathname.replace(/\/+$/, '').replace(/\.html$/, '') + '.md';
-const page = { '@type': 'WebPage', name: site.name, description: site.description, url: canonical, publisher: { '@id': site.organization['@id'] }, author: { '@type': 'Person', name: 'Almir Sarajčić', url: 'https://almirsarajcic.com/' } };
-const identity = { '@context':'https://schema.org', '@graph': [page, site.organization] };
+const page = { '@type': 'WebPage', name: site.name, description: site.description, url: canonical, publisher: { '@id': site.organization['@id'] }, author: { '@id': 'https://almirsarajcic.com/#person' } };
+const person = { '@type': 'Person', '@id': 'https://almirsarajcic.com/#person', name: 'Almir Sarajčić', url: 'https://almirsarajcic.com/' };
+const course = {
+  '@type': 'Course', '@id': `${site.origin}/#course`, name: site.name, url: `${site.origin}/`,
+  description: 'Learn to write reusable skills, give coding agents context and check their work as Almir Sarajčić builds the course website.',
+  author: { '@id': person['@id'] }, provider: { '@id': site.organization['@id'] },
+  offers: { '@type': 'Offer', price: '49', priceCurrency: 'USD', category: 'Paid', url: `${site.origin}/` },
+};
+const trailer = {
+  '@type': 'VideoObject', name: 'Course preview with Almir Sarajčić', description: 'Course preview with Almir Sarajčić, 50 seconds', duration: 'PT50S',
+  contentUrl: `${site.origin}/trailer-af5fc235.mp4`, thumbnailUrl: `${site.origin}/trailer-af5fc235.jpg`,
+};
+const identity = { '@context':'https://schema.org', '@graph': [page, person, course, trailer, site.organization] };
 ---
 <meta name="is-agentic-site-type" content={site.siteType} />
 <link rel="alternate" type="text/markdown" href={new URL(markdownPath, site.origin).href} title="Markdown representation" />

@@ -23,9 +23,23 @@ const publishedCount = lessons.filter((lesson) => !lesson.comingSoon).length;
       document.addEventListener('formdata', (event) => {
         if (!event.target.matches('[data-course-access]')) return;
         const query = new URLSearchParams(location.search);
-        for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
-          const values = query.getAll(key);
-          if (values.length === 1 && (key === 'utm_term' ? /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/ : /^[a-z][a-z0-9_-]{0,63}$/).test(values[0])) event.formData.set(key, values[0]);
+        const single = (key) => query.getAll(key).length === 1 ? query.get(key) : '';
+        const campaign = (key) => {
+          const value = single(key).toLowerCase();
+          return /^[a-z0-9][a-z0-9_-]{0,63}$/.test(value) ? value : '';
+        };
+        const utm = {
+          utm_source: campaign('utm_source'),
+          utm_medium: campaign('utm_medium'),
+          utm_campaign: campaign('utm_campaign'),
+          utm_content: campaign('utm_content'),
+          utm_term: /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(single('utm_term')) ? single('utm_term') : '',
+        };
+        if (utm.utm_source && (utm.utm_medium || utm.utm_campaign)) {
+          for (const [key, value] of Object.entries(utm)) if (value) event.formData.set(key, value);
+        }
+        for (const key of ['twclid', 'fbclid', 'gclid']) {
+          if (/^[a-zA-Z0-9_.-]{1,500}$/.test(single(key))) event.formData.set(key, single(key));
         }
       }, true);
     </script>

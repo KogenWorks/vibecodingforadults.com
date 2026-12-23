@@ -79,7 +79,7 @@ layouts, Plausible delivery, and live mobile/desktop performance.
 
 ## Deployment and ownership
 
-KogenAI owns this repository. Cloudflare account Optimum owns Pages project
+KogenWorks owns this repository. Cloudflare account Optimum owns Pages project
 `vibecodingforadults-com`, connected to `main` with `npm run build`, output
 `dist`, and `NODE_VERSION=24.20.0`. A push to `main` publishes production.
 Preview branch control is None: non-production branches do not deploy.

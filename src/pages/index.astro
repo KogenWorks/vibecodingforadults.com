@@ -8,7 +8,7 @@ const lessons = [
   { number: '03', title: 'Verify the changes', description: 'Turn a feature you rely on into a test. Have your agent run it after each change.' },
   { number: '04', title: 'Add a separate review pass', description: 'Give a second agent your original request and the changes. See what it catches after the tests pass.' },
   { number: '05', title: 'Shape a feature before you build it', description: 'Decide what to build and what to leave out before coding. Test the interaction with a prototype and save the questions as a skill.' },
-  { number: '06', title: 'Run a build loop from a queue', description: 'Fill a queue of shaped work in one session while a loop builds and checks each item in another.', comingSoon: true },
+  { number: '06', title: 'Run a build loop from a queue', description: 'Fill a queue of shaped work in one session while a loop builds and checks each item in another.' },
 ];
 const publishedCount = lessons.filter((lesson) => !lesson.comingSoon).length;
 ---
@@ -63,7 +63,7 @@ const publishedCount = lessons.filter((lesson) => !lesson.comingSoon).length;
           <form method="post" action={checkout} data-course-access="Buy Hero"><button type="submit" class="button">Buy the course for $49</button></form>
           <a href="#lesson-example" class="plausible-event-name=Lesson+Exercise+Click">Try the free exercise</a>
         </div>
-        <p class="purchase-summary">{publishedCount} of {lessons.length} lessons out now. <a href="#bundle">Year-end bundle through Dec 31</a>.</p>
+        <p class="purchase-summary">All {lessons.length} lessons out now. <a href="#bundle">Year-end bundle through Dec 31</a>.</p>
         <div data-x-measurement-slot></div>
       </div>
       <BrowserCheck />
@@ -96,7 +96,7 @@ const publishedCount = lessons.filter((lesson) => !lesson.comingSoon).length;
       <div class="course-details wrap">
         <div class="offer-checkout">
           <h2>Get the course</h2>
-          <p>Bring a project and a coding agent. You get {publishedCount} lessons now and the final lesson as soon as it’s published.</p>
+          <p>Bring a project and a coding agent. You get all {lessons.length} lessons right away.</p>
           <p id="checkout-error" class="checkout-error" role="status" hidden>Stripe Checkout didn’t open. Try again below or <a href="mailto:almir@optimum.ba">email me</a> if it keeps happening.</p>
           <form method="post" action={checkout} data-course-access="Buy Bundle"><button type="submit" class="button">Buy the course for $49</button></form>
           <p class="purchase-summary">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout. All sales are final. No refunds once course access is granted.</p>

@@ -1,0 +1,51 @@
+{
+  "correct": {
+    "files": {
+      "src/pages/index.astro": {
+        "patch": "--- a/src/pages/index.astro\n+++ b/src/pages/index.astro\n@@ -101,3 +101,3 @@\n           <form method=\"post\" action={checkout} data-course-access=\"Buy Bundle\"><button type=\"submit\" class=\"button\">Buy the course for $49</button></form>\n-          <p class=\"purchase-summary\">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout.</p>\n+          <p class=\"purchase-summary\">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout. All sales are final. No refunds once course access is granted.</p>\n         </div>\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "refund notice placed only in hero instead of offer checkout",
+      "scenario": "Checkout purchase summary shows the no-refund policy and preserves Buy forms",
+      "step": "Then add-checkout-refund-policy-notice: the offer checkout purchase summary directly below the Buy form visibly includes \"All sales are final. No refunds once course access is granted.\"",
+      "files": {
+        "src/pages/index.astro": {
+          "patch": "--- a/src/pages/index.astro\n+++ b/src/pages/index.astro\n@@ -65,3 +65,3 @@\n         </div>\n-        <p class=\"purchase-summary\">{publishedCount} of {lessons.length} lessons out now. <a href=\"#bundle\">Year-end bundle through Dec 31</a>.</p>\n+        <p class=\"purchase-summary\">{publishedCount} of {lessons.length} lessons out now. <a href=\"#bundle\">Year-end bundle through Dec 31</a>. All sales are final. No refunds once course access is granted.</p>\n         <div data-x-measurement-slot></div>\n@@ -101,3 +101,3 @@\n           <form method=\"post\" action={checkout} data-course-access=\"Buy Bundle\"><button type=\"submit\" class=\"button\">Buy the course for $49</button></form>\n-          <p class=\"purchase-summary\">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout. All sales are final. No refunds once course access is granted.</p>\n+          <p class=\"purchase-summary\">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout.</p>\n         </div>\n"
+        }
+      }
+    },
+    {
+      "name": "offer checkout purchase summary uses exclamation mark",
+      "scenario": "Checkout purchase summary shows the no-refund policy and preserves Buy forms",
+      "step": "And add-checkout-refund-policy-notice: the offer checkout purchase summary keeps \"One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout.\" without em dashes or exclamation marks",
+      "files": {
+        "src/pages/index.astro": {
+          "patch": "--- a/src/pages/index.astro\n+++ b/src/pages/index.astro\n@@ -101,3 +101,3 @@\n           <form method=\"post\" action={checkout} data-course-access=\"Buy Bundle\"><button type=\"submit\" class=\"button\">Buy the course for $49</button></form>\n-          <p class=\"purchase-summary\">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout. All sales are final. No refunds once course access is granted.</p>\n+          <p class=\"purchase-summary\">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout. All sales are final. No refunds once course access is granted.!</p>\n         </div>\n"
+        }
+      }
+    },
+    {
+      "name": "bundle Buy form posts to wrong target",
+      "scenario": "Checkout purchase summary shows the no-refund policy and preserves Buy forms",
+      "step": "And add-checkout-refund-policy-notice: both Buy forms in \".enroll\" and \".offer-checkout\" post to \"https://course.vibecodingforadults.com/buy\" with button text \"Buy the course for $49\"",
+      "files": {
+        "src/pages/index.astro": {
+          "patch": "--- a/src/pages/index.astro\n+++ b/src/pages/index.astro\n@@ -100,4 +100,4 @@\n           <p id=\"checkout-error\" class=\"checkout-error\" role=\"status\" hidden>Stripe Checkout didn’t open. Try again below or <a href=\"mailto:almir@optimum.ba\">email me</a> if it keeps happening.</p>\n-          <form method=\"post\" action={checkout} data-course-access=\"Buy Bundle\"><button type=\"submit\" class=\"button\">Buy the course for $49</button></form>\n+          <form method=\"post\" action=\"https://example.com/buy\" data-course-access=\"Buy Bundle\"><button type=\"submit\" class=\"button\">Buy the course for $49</button></form>\n           <p class=\"purchase-summary\">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout. All sales are final. No refunds once course access is granted.</p>\n         </div>\n"
+        }
+      }
+    },
+    {
+      "name": "refund notice hidden from generated Markdown",
+      "scenario": "Generated homepage Markdown reflects the no-refund policy",
+      "step": "Then add-checkout-refund-policy-notice: the generated homepage Markdown includes \"All sales are final. No refunds once course access is granted.\"",
+      "files": {
+        "src/pages/index.astro": {
+          "patch": "--- a/src/pages/index.astro\n+++ b/src/pages/index.astro\n@@ -101,3 +101,3 @@\n           <form method=\"post\" action={checkout} data-course-access=\"Buy Bundle\"><button type=\"submit\" class=\"button\">Buy the course for $49</button></form>\n-          <p class=\"purchase-summary\">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout. All sales are final. No refunds once course access is granted.</p>\n+          <p class=\"purchase-summary\">One payment of $49 through Stripe. Your sign-in link goes to the email you use at checkout. <span aria-hidden=\"true\">All sales are final. No refunds once course access is granted.</span></p>\n         </div>\n"
+        }
+      }
+    }
+  ]
+}

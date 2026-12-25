@@ -1,0 +1,40 @@
+# Add living specification checked by every build
+
+Slug: living-spec-checked-by-every-build
+Model: not applicable — five-page static site with stateless content negotiation and no server-side state machine or multi-step protocol
+Acceptance:
+- .kogen/intents/living-spec-checked-by-every-build/acceptance.feature
+- features/steps/living-spec-checked-by-every-build__spec.js
+
+Add a zero-dependency living behavioral specification under `spec/` using Node's built-in test runner (no new dependencies and no comments, docstrings, or TODOs in code) and register it as the `spec` check in `.kogen/project.yaml` so every Build runs it. The specification originates from the single commit on branch `lab/living-spec` and is fully specified below so every requirement is decidable from the checkout and this Intent:
+
+- `spec/README.md`: maps the `spec/` structure and states plainly why there is no Quint model (five-page static site with stateless content negotiation and no server-side state machine or multi-step protocol).
+- Three prose chapters under `spec/prose/` (`01-course-pages.md`, `02-discovery-and-headers.md`, `03-agent-markdown.md`) defining requirements `PAGE-1` through `PAGE-5`, `DISC-1` through `DISC-4`, and `AGNT-1` through `AGNT-4`.
+- Three Gherkin feature files under `spec/features/` (`01-course-pages.feature`, `02-discovery-and-headers.feature`, `03-agent-markdown.feature`) covering every prose requirement with lasting, falsifiable promises (no pinned prices, launch-status copy, temporary seasonal bundle copy, or content-hashed media filenames):
+  - Course pages (`PAGE-1`..`PAGE-5`): non-empty homepage `<h1>`, Lessons and Sign in navigation links, both POST Buy forms targeting `https://course.vibecodingforadults.com/buy` with non-empty submit labels, hidden `#checkout-error`; offer checkout summary stating one-time payment, email sign-in link, and all-sales-final no-refund policy with no em dash or exclamation mark (asserted without pinning an exact verbatim sentence or price so punctuation checks can fail independently); ordered numbered lessons, format list, browser exercise `#lesson-example` with `#task-form` and `<noscript>` fallback, and every trailer video/poster/captions file referenced by `dist/index.html` existing non-empty in `dist/`; About, Contact, Privacy pages and shared footer links; noindex `404.html` without analytics.
+  - Discovery and headers (`DISC-1`..`DISC-4`): canonical, social, and agent discovery metadata on every public page plus homepage JSON-LD graph types with a positive numeric Course offer price and currency; sitemap listing all public pages without 404 and robots pointing to sitemap; security headers, checkout `form-action`, Markdown MIME/canonical/noindex rules, and static asset exclusions in `_routes.json`; apex-gated homepage analytics only and default-off ad-measurement script and privacy controls.
+  - Agent Markdown (`AGNT-1`..`AGNT-4`): matching root and `agent-content/` Markdown twins with canonical footers, parity with built homepage lesson titles and no-refund policy, no raw script/style/nav/footer tags or leaked inline script/style/nav/footer text, no `404.md`, and `llms.txt` index links; Accept quality negotiation; middleware 200 Markdown serving, Link/Vary/Cache-Control headers, downstream conditional and HTML validator stripping, HEAD empty body, and passthrough for non-GET/HEAD or non-HTML; Markdown 404 and 503 failure responses.
+- Runner files `spec/check.sh` (mode 0755), `spec/ensure-build.mjs`, `spec/lib/gherkin.mjs`, `spec/steps.mjs`, and `spec/spec.test.mjs`. `spec/ensure-build.mjs` rebuilds `dist/` when `dist/_routes.json` or `dist/index.html` is missing or when any build input (including `package.json`) is newer than `dist/_routes.json`, and fails if the build does not produce both outputs. `spec/spec.test.mjs` verifies unique prose IDs, requirement-tag coverage, unique step matches, zero unused steps, and all 13 scenarios offline against built outputs and middleware.
+- Wire the living spec into `.kogen/project.yaml` via `.kogen/intents/living-spec-checked-by-every-build/protected-changes.json` as a nonempty JSON array of `path`, `before`, and `after` entries (standard padded base64 of the exact current and replacement full file bytes), preserving every existing line of `.kogen/project.yaml` byte for byte and inserting only `- name: spec` and `run: 'sh spec/check.sh'` directly after the `build` check.
+
+Boundaries: do not change `package.json`, `package-lock.json`, existing files under `features/steps`, or product source files. Public pages, generated Markdown, headers, routing, and middleware behaviour remain unchanged. Earlier Intents are history and existing checks stay green.
+
+## Decisions
+- Add a zero-dependency living specification under spec/ using Node's built-in test runner without new dependencies or code comments, docstrings, or TODOs (decision: D1, round 1) (constraint: package.json, package-lock.json, existing files under features/steps, and product source files remain unchanged) (evidence: package.json; scripts/build-agent-content.py; lib/agent-response.js) (source: request)
+- Register the spec check running sh spec/check.sh directly after the build check in .kogen/project.yaml via .kogen/intents/living-spec-checked-by-every-build/protected-changes.json (decision: D2, round 1) (constraint: Keep every existing line of .kogen/project.yaml byte for byte and insert only - name: spec and run: 'sh spec/check.sh' directly after the build check) (evidence: .kogen/project.yaml) (source: request)
+- Omit a Quint model and state why in spec/README.md because the site is a five-page static site with stateless content negotiation and no server-side state machine or multi-step protocol (decision: D3, round 1) (constraint: spec/README.md maps the spec/ structure and states there is no Quint model) (evidence: astro.config.mjs; functions/_middleware.js; lib/agent-response.js) (source: request)
+
+## Source comparison
+- Addressed: zero-dependency living spec under `spec/` (`spec/README.md`, `spec/prose/` chapters `01-course-pages.md`, `02-discovery-and-headers.md`, `03-agent-markdown.md` defining `PAGE-1`..`PAGE-5`, `DISC-1`..`DISC-4`, `AGNT-1`..`AGNT-4`; `spec/features/` files `01-course-pages.feature`, `02-discovery-and-headers.feature`, `03-agent-markdown.feature`; runner files `spec/check.sh`, `spec/ensure-build.mjs`, `spec/lib/gherkin.mjs`, `spec/steps.mjs`, `spec/spec.test.mjs`) carried in full in this Intent because `lab/living-spec` is not present in the checkout refs.
+- Addressed: `.kogen/project.yaml` updated via `.kogen/intents/living-spec-checked-by-every-build/protected-changes.json` with `path`, `before`, and `after` base64 entries adding `- name: spec` and `run: 'sh spec/check.sh'` directly after the `build` check.
+- Addressed: verification commands `test -x spec/check.sh && sh spec/check.sh`, `grep -q 'no Quint model' spec/README.md`, and `grep -A1 'name: spec' .kogen/project.yaml | grep -q 'sh spec/check.sh'` covered by `acceptance.feature` and `features/steps/living-spec-checked-by-every-build__spec.js`.
+- Addressed: unchanged `package.json`, `package-lock.json`, existing files under `features/steps`, and product source files preserved; `.kogen/project.yaml` scenario listed under `unproven` with `needs` set to `.kogen/project.yaml` in `controls.json`.
+
+## Tests
+- Living spec traceability, 13 offline Gherkin scenarios, and executable spec/check.sh entry point: spec/spec.test.mjs invoked by sh spec/check.sh and exercised by acceptance.feature (scenario)
+- Automatic rebuild when dist/_routes.json or dist/index.html is missing or stale relative to build inputs including package.json: spec/ensure-build.mjs invoked by sh spec/check.sh (integration)
+- Protected .kogen/project.yaml spec check registration and spec/README.md no-Quint-model explanation: acceptance.feature (scenario)
+- Existing site build and generated public pages, Markdown, headers, and routes remain unchanged: configured build check npm run build (existing)
+
+## Feasibility
+- none

@@ -1,0 +1,9 @@
+{
+  "deferred": "The living specification spans 12 new files under spec/ (exceeding the 8-file controls limit), requires executable mode 0755 on spec/check.sh, and depends on the protected .kogen/project.yaml replacement in protected-changes.json.",
+  "unproven": [
+    {
+      "scenario": "Configured spec check runs the living specification offline",
+      "needs": ".kogen/project.yaml"
+    }
+  ]
+}

@@ -29,8 +29,8 @@ Feature: Course pages
   Scenario: Information pages and shared footer links are present across public pages
     Given the built site output is loaded
     When I inspect the public pages
-    Then the About, Contact, and Privacy pages each render a non-empty heading
-    And every public page footer links to About, Contact, Privacy, the contact email, and the website source repository
+    Then the About, Contact, Privacy, and Terms pages each render a non-empty heading
+    And every public page footer links to About, Contact, Privacy, Terms, the contact email, and the website source repository
 
   @PAGE-5
   Scenario: Missing page sets noindex and omits analytics
@@ -38,3 +38,10 @@ Feature: Course pages
     When I inspect the built 404 page HTML
     Then the 404 page sets a noindex robots directive and links back to the homepage
     And the 404 page does not load Plausible analytics
+
+  @PAGE-6
+  Scenario: Terms page states seller, course scope, checkout access, no-refund policy, and contact links without analytics
+    Given the built site output is loaded
+    When I inspect the built Terms page HTML
+    Then the Terms page renders its five sections with seller, course, payment, access, and no-refund details
+    And the Terms page links to the Privacy page and contact email without loading Plausible analytics

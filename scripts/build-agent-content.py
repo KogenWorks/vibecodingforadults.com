@@ -73,7 +73,7 @@ for page in dist.rglob('*.html'):
 # Existing themed exports and instructions remain authored; append a dedicated, discoverable guide.
 llms=dist/'llms.txt';existing=llms.read_text() if llms.exists() else '# '+config['name']+'\n\n'+config['description']+'\n'
 if '## When to use' not in existing:existing+='\n## When to use\n\n'+config['whenToUse']+'\n\n'
-existing+='\n## Public site resources\n\n- [Homepage Markdown]('+origin+'/index.md)\n- [About]('+origin+'/about/)\n- [Contact]('+origin+'/contact/)\n- [Privacy]('+origin+'/privacy/)\n- [Sitemap]('+origin+'/sitemap.xml)\n'
+existing+='\n## Public site resources\n\n- [Homepage Markdown]('+origin+'/index.md)\n- [About]('+origin+'/about/)\n- [Contact]('+origin+'/contact/)\n- [Privacy]('+origin+'/privacy/)\n- [Terms]('+origin+'/terms/)\n- [Sitemap]('+origin+'/sitemap.xml)\n'
 llms.write_text(existing)
 headers=dist/'_headers';body=headers.read_text() if headers.exists() else ''
 body+=f'\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n  Link: <{origin}/:splat/>; rel="canonical"\n'
@@ -91,7 +91,7 @@ if sitemap.exists():
     if node.tag.endswith('urlset'):
         namespace=node.tag.removesuffix('urlset');ET.register_namespace('',namespace.strip('{}')) if namespace else None
         known={e.text for e in node.iter() if e.tag.endswith('loc')}
-        for path in ['/about/','/contact/','/privacy/']:
+        for path in ['/about/','/contact/','/privacy/','/terms/']:
             url=origin+path
             if url not in known:
                 entry=ET.SubElement(node,namespace+'url');ET.SubElement(entry,namespace+'loc').text=url

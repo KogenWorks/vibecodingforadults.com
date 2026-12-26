@@ -13,6 +13,7 @@ const PUBLIC_PAGES = [
   { route: '/about/', htmlFile: 'about/index.html', mdFile: 'about.md', expectedHeading: 'About' },
   { route: '/contact/', htmlFile: 'contact/index.html', mdFile: 'contact.md', expectedHeading: 'Contact' },
   { route: '/privacy/', htmlFile: 'privacy/index.html', mdFile: 'privacy.md', expectedHeading: 'Privacy' },
+  { route: '/terms/', htmlFile: 'terms/index.html', mdFile: 'terms.md', expectedHeading: 'Terms' },
 ];
 
 const ORIGIN = 'https://vibecodingforadults.com';
@@ -366,7 +367,7 @@ export const steps = [
     },
   },
   {
-    pattern: /^the About, Contact, and Privacy pages each render a non-empty heading$/,
+    pattern: /^the About, Contact, Privacy, and Terms pages each render a non-empty heading$/,
     fn: (ctx) => {
       for (const page of ctx.publicPages.filter((entry) => entry.expectedHeading)) {
         const h1 = findOne(page.dom, (node) => node.tag === 'h1');
@@ -376,12 +377,13 @@ export const steps = [
     },
   },
   {
-    pattern: /^every public page footer links to About, Contact, Privacy, the contact email, and the website source repository$/,
+    pattern: /^every public page footer links to About, Contact, Privacy, Terms, the contact email, and the website source repository$/,
     fn: (ctx) => {
       const requiredHrefs = [
         '/about/',
         '/contact/',
         '/privacy/',
+        '/terms/',
         'mailto:almir@optimum.ba',
         'https://github.com/KogenWorks/vibecodingforadults.com',
       ];
@@ -422,6 +424,52 @@ export const steps = [
       for (const script of scripts) {
         assert.equal(textOf(script).includes('plausible.io'), false, '404.html must not load Plausible');
         assert.equal((script.attrs.src || '').includes('plausible.io'), false, '404.html must not load Plausible');
+      }
+    },
+  },
+  {
+    pattern: /^I inspect the built Terms page HTML$/,
+    fn: (ctx) => {
+      ctx.termsPage = readPage(ctx.distDir, 'terms/index.html');
+    },
+  },
+  {
+    pattern: /^the Terms page renders its five sections with seller, course, payment, access, and no-refund details$/,
+    fn: (ctx) => {
+      const main = findOne(ctx.termsPage.dom, (node) => node.tag === 'main');
+      assert.ok(main, 'Expected <main> on /terms/');
+      const h1 = findOne(main, (node) => node.tag === 'h1');
+      assert.ok(h1, 'Expected <h1> on /terms/');
+      assert.equal(normalizedText(h1), 'Terms');
+      const h2s = findAll(main, (node) => node.tag === 'h2').map((node) => normalizedText(node));
+      assert.deepEqual(h2s, ['Seller', 'What you buy', 'Price and access', 'Refunds', 'Privacy and contact']);
+      const body = normalizedText(main);
+      for (const snippet of [
+        'Optimum Tech, LLC, 1207 Delaware Ave #2578, Wilmington, DE 19806, United States',
+        'The Vibe Coding for Adults course.',
+        'through Stripe.',
+        'Your sign-in link goes to the email you use at checkout.',
+        'One payment gives you access to the available lessons and future lessons as they’re released.',
+        'All sales are final. No refunds once course access is granted.',
+      ]) {
+        assert.equal(body.includes(snippet), true, `Expected "${snippet}" in /terms/ <main>`);
+      }
+    },
+  },
+  {
+    pattern: /^the Terms page links to the Privacy page and contact email without loading Plausible analytics$/,
+    fn: (ctx) => {
+      const main = findOne(ctx.termsPage.dom, (node) => node.tag === 'main');
+      assert.ok(main, 'Expected <main> on /terms/');
+      const links = findAll(main, (node) => node.tag === 'a');
+      const privacyLink = links.find((a) => normalizedText(a) === 'Privacy' && a.attrs.href === '/privacy/');
+      assert.ok(privacyLink, 'Expected Privacy link to /privacy/ on /terms/');
+      const emailLink = links.find((a) => normalizedText(a) === 'almir@optimum.ba' && a.attrs.href === 'mailto:almir@optimum.ba');
+      assert.ok(emailLink, 'Expected mailto:almir@optimum.ba link on /terms/');
+      const scripts = findAll(ctx.termsPage.dom, (node) => node.tag === 'script');
+      for (const script of scripts) {
+        assert.equal(textOf(script).includes('plausible.io'), false, '/terms/ must not load Plausible');
+        assert.equal((script.attrs.src || '').includes('plausible.io'), false, '/terms/ must not load Plausible');
       }
     },
   },
@@ -672,6 +720,7 @@ export const steps = [
         `${ORIGIN}/about/`,
         `${ORIGIN}/contact/`,
         `${ORIGIN}/privacy/`,
+        `${ORIGIN}/terms/`,
         `${ORIGIN}/sitemap.xml`,
       ]) {
         assert.equal(ctx.llmsTxt.includes(url), true, `Expected ${url} in llms.txt`);
